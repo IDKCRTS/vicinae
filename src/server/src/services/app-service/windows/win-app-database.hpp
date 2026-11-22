@@ -13,6 +13,16 @@
 
 struct UwpPackageWatcher;
 
+// Version resource strings of an executable. The unprefixed fields follow the
+// exe's own translation table (localized first, en-US as last resort), while the
+// EnUs fields are only read from the en-US translation.
+struct ExeVersionStrings {
+  QString description;
+  QString productName;
+  QString descriptionEnUs;
+  QString productNameEnUs;
+};
+
 // App provider merging two tracks: Win32 shortcuts/registry and packaged apps (WinRT PackageManager).
 class WindowsAppDatabase : public AbstractAppDatabase {
   Q_DECLARE_TR_FUNCTIONS(WindowsAppDatabase)
@@ -56,7 +66,8 @@ private:
   void refreshUwpCache();
   void installWatches();
   void addShortcut(const std::filesystem::path &file);
-  void addExecutable(const std::filesystem::path &exe, const QString &name, const QString &category = {});
+  void addExecutable(const std::filesystem::path &exe, const ExeVersionStrings &versions, const QString &name,
+                     const QString &category = {});
   void addApp(std::shared_ptr<WindowsApplication> app);
   void indexAliases(const std::shared_ptr<WindowsApplication> &app);
 

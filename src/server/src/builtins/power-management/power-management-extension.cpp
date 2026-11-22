@@ -127,7 +127,7 @@ class HibernateCommand : public PowerManagementCommand {
     return tr("Suspend the system to disk. This turns off the system completely and saves its "
               "state on disk, to be restored on next boot.");
   }
-  std::vector<QString> keywords() const override { return {"disk", "suspend"}; }
+  std::vector<QString> keywords() const override { return {"hibernate", "disk", "suspend"}; }
   bool requiresDefaultConfirmation() const override { return true; }
   ImageURL iconUrl() const override {
     return ImageURL{BuiltinIcon::HardDrive}.setBackgroundTint(SemanticColor::Accent);
@@ -154,7 +154,7 @@ class RebootCommand : public PowerManagementCommand {
   QString id() const override { return "reboot"; }
   QString name() const override { return tr("Reboot System"); }
   QString description() const override { return tr("Reboot the system"); }
-  std::vector<QString> keywords() const override { return {"restart"}; }
+  std::vector<QString> keywords() const override { return {"reboot", "restart"}; }
   bool requiresDefaultConfirmation() const override { return true; }
   ImageURL iconUrl() const override {
     return ImageURL{BuiltinIcon::RotateAntiClockwise}.setBackgroundTint(SemanticColor::Accent);
@@ -265,6 +265,7 @@ class SleepCommand : public PowerManagementCommand {
   QString id() const override { return "sleep"; }
   QString name() const override { return tr("Put System to Sleep"); }
   QString description() const override { return tr("Put system to sleep"); }
+  std::vector<QString> keywords() const override { return {"sleep"}; }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Moon).setBackgroundTint(SemanticColor::Accent);
   }

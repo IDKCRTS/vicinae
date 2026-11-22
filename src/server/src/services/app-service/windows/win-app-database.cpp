@@ -29,8 +29,10 @@
 #include <QDebug>
 #include <QFileInfo>
 #include <QMimeDatabase>
+#include <algorithm>
 #include <array>
 #include <chrono>
+#include <span>
 #include <string>
 
 namespace fs = std::filesystem;
@@ -203,7 +205,7 @@ bool isUnderDirectory(const fs::path &p, const fs::path &dir) {
   return toLower(p.wstring()).starts_with(prefix);
 }
 
-QString exeFileDescription(const fs::path &exe) {
+ExeVersionStrings exeVersionStrings(const fs::path &exe) {
   DWORD ignored = 0;
   const DWORD size = GetFileVersionInfoSizeW(exe.c_str(), &ignored);
   if (!size) return {};
@@ -225,19 +227,55 @@ QString exeFileDescription(const fs::path &exe) {
   constexpr LangCp EN_US_UNICODE{0x0409, 0x04B0};
   translations.push_back(EN_US_UNICODE);
 
-  for (const wchar_t *field : {L"FileDescription", L"ProductName"}) {
-    for (const auto &t : translations) {
-      wchar_t query[64];
-      swprintf_s(query, L"\\StringFileInfo\\%04x%04x\\%s", t.lang, t.codepage, field);
-      wchar_t *value = nullptr;
-      UINT len = 0;
-      if (VerQueryValueW(info.data(), query, reinterpret_cast<void **>(&value), &len) && value && len > 1) {
-        const QString name = QString::fromWCharArray(value).trimmed();
-        if (!name.isEmpty()) return name;
-      }
+  auto query = [&](const LangCp &t, const wchar_t *field) -> QString {
+    wchar_t path[64];
+    swprintf_s(path, L"\\StringFileInfo\\%04x%04x\\%s", t.lang, t.codepage, field);
+    wchar_t *value = nullptr;
+    UINT len = 0;
+    if (VerQueryValueW(info.data(), path, reinterpret_cast<void **>(&value), &len) && value && len > 1) {
+      return QString::fromWCharArray(value).trimmed();
     }
+    return {};
+  };
+
+  auto pick = [&](const wchar_t *field, std::span<const LangCp> candidates) -> QString {
+    for (const auto &t : candidates) {
+      if (QString value = query(t, field); !value.isEmpty()) return value;
+    }
+    return {};
+  };
+
+  return {.description = pick(L"FileDescription", translations),
+          .productName = pick(L"ProductName", translations),
+          .descriptionEnUs = pick(L"FileDescription", std::span(&EN_US_UNICODE, 1)),
+          .productNameEnUs = pick(L"ProductName", std::span(&EN_US_UNICODE, 1))};
+}
+
+QString exeDisplayName(const ExeVersionStrings &versions) {
+  return versions.description.isEmpty() ? versions.productName : versions.description;
+}
+
+// Localized display names alone would make apps unfindable by their exe or English name on
+// non-English systems, so index both alongside the display name.
+void fillSearchStrings(WindowsApplication::Data &data, const QString &exeFileName,
+                       const ExeVersionStrings &versions) {
+  auto addKeyword = [&](const QString &value) {
+    if (value.isEmpty()) return;
+    if (value.compare(data.displayName, Qt::CaseInsensitive) == 0) return;
+    if (std::ranges::any_of(data.keywords,
+                            [&](const QString &kw) { return kw.compare(value, Qt::CaseInsensitive) == 0; }))
+      return;
+    data.keywords.emplace_back(value);
+  };
+  for (const QString &candidate : {exeFileName, versions.descriptionEnUs, versions.productNameEnUs}) {
+    addKeyword(candidate);
   }
-  return {};
+
+  const QString enUsName =
+      versions.descriptionEnUs.isEmpty() ? versions.productNameEnUs : versions.descriptionEnUs;
+  if (!enUsName.isEmpty() && enUsName.compare(data.displayName, Qt::CaseInsensitive) != 0) {
+    data.unlocalizedName = enUsName;
+  }
 }
 
 std::optional<fs::path> readAppPathValue(HKEY appPathsKey, const std::wstring &subName) {
@@ -653,6 +691,7 @@ void WindowsAppDatabase::addShortcut(const fs::path &file) {
   if (looksLikeUninstaller(file)) return;
 
   WindowsApplication::Data data;
+  QString program;
 
   if (ext == L".url") {
     UrlShortcutApp link{file, readUrlTarget(file)};
@@ -672,7 +711,7 @@ void WindowsAppDatabase::addShortcut(const fs::path &file) {
       if (isMsiUninstall(info.target, info.arguments)) return;
       if (!info.aumid.isEmpty() && m_appsById.contains(appId(PackagedApp{info.aumid}))) return;
     }
-    const QString program = info.target ? toQString(*info.target) : QString();
+    program = info.target ? toQString(*info.target) : QString();
     Win32ShortcutApp shortcut{file, program, info.arguments, info.workingDirectory, info.aumid};
     data.id = appId(shortcut);
     data.kind = std::move(shortcut);
@@ -680,6 +719,11 @@ void WindowsAppDatabase::addShortcut(const fs::path &file) {
 
   const QString display = shellDisplayName(file);
   data.displayName = display.isEmpty() ? toQString(file.stem()) : display;
+
+  if (!program.isEmpty()) {
+    fillSearchStrings(data, QFileInfo(program).fileName(),
+                      exeVersionStrings(fs::path(program.toStdWString())));
+  }
 
   addApp(std::make_shared<WindowsApplication>(std::move(data)));
 }
@@ -745,15 +789,18 @@ void WindowsAppDatabase::scanAppPaths() {
     // already reachable through a Start Menu or desktop shortcut
     if (m_appsByAlias.contains(toQString(exe).toLower())) continue;
 
+    const ExeVersionStrings versions = exeVersionStrings(exe);
+    const QString description = exeDisplayName(versions);
+
     // nameless exes are almost always helper binaries
-    const QString description = exeFileDescription(exe);
     if (description.isEmpty()) continue;
 
-    addExecutable(exe, description);
+    addExecutable(exe, versions, description);
   }
 }
 
-void WindowsAppDatabase::addExecutable(const fs::path &exe, const QString &name, const QString &category) {
+void WindowsAppDatabase::addExecutable(const fs::path &exe, const ExeVersionStrings &versions,
+                                       const QString &name, const QString &category) {
   Win32ExeApp exeApp{exe};
 
   WindowsApplication::Data data;
@@ -761,6 +808,7 @@ void WindowsAppDatabase::addExecutable(const fs::path &exe, const QString &name,
   data.displayName = name;
   data.category = category;
   data.kind = std::move(exeApp);
+  fillSearchStrings(data, toQString(exe.filename()), versions);
 
   addApp(std::make_shared<WindowsApplication>(std::move(data)));
 }
@@ -791,8 +839,9 @@ void WindowsAppDatabase::scanPortable() {
       // already reachable through a shortcut or an App Paths entry
       if (looksLikeUninstaller(file) || m_appsByAlias.contains(toQString(file).toLower())) continue;
 
-      const QString description = exeFileDescription(file);
-      addExecutable(file, description.isEmpty() ? toQString(file.stem()) : description,
+      const ExeVersionStrings versions = exeVersionStrings(file);
+      const QString description = exeDisplayName(versions);
+      addExecutable(file, versions, description.isEmpty() ? toQString(file.stem()) : description,
                     QStringLiteral("Portable"));
     }
   }
@@ -850,6 +899,14 @@ void WindowsAppDatabase::refreshUwpCache() {
         data.id = appId(packaged);
         data.displayName = name;
         data.kind = std::move(packaged);
+
+        // the localized display name alone would hide packaged apps from English queries;
+        // the package family name (e.g. "Microsoft.WindowsCalculator") is a decent fallback
+        QString family = aumid.section(QLatin1Char('!'), 0, 0);
+        if (const int sep = family.lastIndexOf(QLatin1Char('_')); sep > 0) family.truncate(sep);
+        if (!family.isEmpty() && family.compare(name, Qt::CaseInsensitive) != 0) {
+          data.keywords.emplace_back(family);
+        }
 
         m_uwpCache.push_back(std::make_shared<WindowsApplication>(std::move(data)));
       }

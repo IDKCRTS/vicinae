@@ -50,6 +50,8 @@ public:
     bool elevated = false;
     WindowsAppKind kind;
     std::optional<Keyboard::Shortcut> shortcut;
+    std::optional<QString> unlocalizedName;
+    std::vector<QString> keywords;
   };
 
   explicit WindowsApplication(Data data) : m_data(std::move(data)) {}
@@ -66,6 +68,8 @@ public:
   std::optional<Keyboard::Shortcut> shortcut() const override { return m_data.shortcut; }
   QString description() const override { return {}; }
   QString category() const override { return m_data.category; }
+  std::optional<QString> unlocalizedName() const override { return m_data.unlocalizedName; }
+  std::vector<QString> keywords() const override { return m_data.keywords; }
 
   std::vector<std::shared_ptr<AbstractApplication>> actions() const override {
     if (m_data.elevated || !supportsElevation()) return {};
@@ -75,6 +79,8 @@ public:
     data.displayName = tr("Run as Administrator");
     data.elevated = true;
     data.shortcut = Keybind::RunAsAdministrator;
+    data.unlocalizedName.reset();
+    data.keywords.clear();
     return {std::make_shared<WindowsApplication>(std::move(data))};
   }
 

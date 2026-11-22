@@ -162,6 +162,10 @@ QString WinSettingsPageRootItem::title() const {
   return QCoreApplication::translate("WinSettingsPage", m_page.title);
 }
 
+std::optional<QString> WinSettingsPageRootItem::unlocalizedTitle() const {
+  return QString::fromUtf8(m_page.title);
+}
+
 QString WinSettingsPageRootItem::subtitle() const {
   return QCoreApplication::translate("WinSettingsPage", m_page.category);
 }

@@ -99,6 +99,7 @@ class WinSettingsPageRootItem : public RootItem {
   const WinSettingsPage &m_page;
 
   QString title() const override;
+  std::optional<QString> unlocalizedTitle() const override;
   QString subtitle() const override;
   QString typeDisplayName() const override;
   ImageURL iconUrl() const override;

@@ -16,8 +16,12 @@ template <> struct fuzzy::FuzzySearchable<AppPtr> {
       keywords.emplace_back(kw.toStdString());
 
     std::vector<fuzzy::WeightedField> fields;
-    fields.reserve(2 + keywords.size());
+    fields.reserve(3 + keywords.size());
     fields.push_back({name, 1.0});
+    if (auto unlocalized = app->unlocalizedName();
+        unlocalized && unlocalized->compare(app->displayName(), Qt::CaseInsensitive) != 0) {
+      fields.push_back({unlocalized->toStdString(), 1.0});
+    }
     fields.push_back({desc, 0.5});
     for (const auto &kw : keywords)
       fields.push_back({kw, 0.3});
