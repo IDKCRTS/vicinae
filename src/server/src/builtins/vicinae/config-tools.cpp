@@ -21,29 +21,32 @@ AI::AbstractTool::RawToolTask ready(AI::AbstractTool::RawToolResult result) {
 namespace {
 
 // one approved write_config call must never be able to disable the approval gate
-// of other tools (e.g. shell execution): reject any patch touching
-// providers.<id>.tools.<tool>.policy
+// of other tools (e.g. shell execution): reject any patch that sets
+// providers.<id>.tools.<tool>.policy, or deletes (merge patch null) a subtree
+// holding policies, which would reset them to their defaults
 bool touchesToolPolicy(const glz::generic &patch) {
-  const auto *providers = patch.get_if<glz::generic::object_t>();
-  if (!providers) return false;
+  const auto *root = patch.get_if<glz::generic::object_t>();
+  if (!root) return false;
+
+  const auto providersIt = root->find("providers");
+  if (providersIt == root->end()) return false;
+
+  const auto *providers = providersIt->second.get_if<glz::generic::object_t>();
+  if (!providers) return true;
 
   for (const auto &[providerId, provider] : *providers) {
     const auto *providerObj = provider.get_if<glz::generic::object_t>();
-    if (!providerObj) continue;
+    if (!providerObj) return true;
 
-    for (const auto &[key, group] : *providerObj) {
-      if (key != "tools") continue;
+    const auto toolsIt = providerObj->find("tools");
+    if (toolsIt == providerObj->end()) continue;
 
-      const auto *tools = group.get_if<glz::generic::object_t>();
-      if (!tools) continue;
+    const auto *tools = toolsIt->second.get_if<glz::generic::object_t>();
+    if (!tools) return true;
 
-      for (const auto &[toolId, tool] : *tools) {
-        const auto *toolObj = tool.get_if<glz::generic::object_t>();
-        if (!toolObj) continue;
-        for (const auto &[toolKey, toolValue] : *toolObj) {
-          if (toolKey == "policy") return true;
-        }
-      }
+    for (const auto &[toolId, tool] : *tools) {
+      const auto *toolObj = tool.get_if<glz::generic::object_t>();
+      if (!toolObj || toolObj->contains("policy")) return true;
     }
   }
 
