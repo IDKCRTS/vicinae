@@ -1,3 +1,4 @@
+import * as fs from "node:fs";
 import * as net from "node:net";
 import * as os from "node:os";
 import * as path from "node:path";
@@ -19,6 +20,32 @@ export const serverSocketPath = (): string => {
 	if (process.platform === "win32")
 		return `\\\\.\\pipe\\vicinae-${os.userInfo().username}`;
 	return path.join(runtimeDir(), "vicinae.sock");
+};
+
+// mirrors vicinae::stateDir() in src/lib/common
+const stateDir = (): string => {
+	if (process.platform === "win32") {
+		const base = process.env.LOCALAPPDATA;
+		return base
+			? path.join(base, "vicinae", "state")
+			: path.join(os.tmpdir(), "vicinae", "state");
+	}
+	if (process.platform !== "darwin" && process.env.XDG_STATE_HOME) {
+		return path.join(process.env.XDG_STATE_HOME, "vicinae");
+	}
+	const home = process.env.HOME;
+	return home ? path.join(home, ".local", "state", "vicinae") : "/tmp/vicinae";
+};
+
+export const ipcTokenPath = (): string => path.join(stateDir(), "ipc-token");
+
+const readIpcToken = (): string | null => {
+	try {
+		const token = fs.readFileSync(ipcTokenPath(), "utf8").split("\n")[0];
+		return token && token.length <= 256 ? token : null;
+	} catch {
+		return null;
+	}
 };
 
 export class VicinaeClient {
@@ -77,16 +104,17 @@ export class VicinaeClient {
 				resolve(value);
 			};
 
+			const writeFrame = (body: Buffer) => {
+				const frame = Buffer.alloc(4 + body.length);
+
+				frame.writeUInt32LE(body.length, 0);
+				body.copy(frame, 4);
+				socket.write(frame);
+			};
+
 			const client = new Client(
 				new RpcTransport({
-					send: (payload: string) => {
-						const body = Buffer.from(payload);
-						const frame = Buffer.alloc(4 + body.length);
-
-						frame.writeUInt32LE(body.length, 0);
-						body.copy(frame, 4);
-						socket.write(frame);
-					},
+					send: (payload: string) => writeFrame(Buffer.from(payload)),
 				}),
 			);
 
@@ -111,6 +139,18 @@ export class VicinaeClient {
 			});
 
 			socket.on("connect", () => {
+				// the server drops connections whose first frame is not the IPC token
+				const token = readIpcToken();
+				if (!token) {
+					fail(
+						new Error(
+							`Cannot read the IPC token at ${ipcTokenPath()}, cannot authenticate against Vicinae`,
+						),
+					);
+					return;
+				}
+				writeFrame(Buffer.from(token));
+
 				run(client).then(succeed, (error: unknown) => {
 					fail(error instanceof Error ? error : new Error(String(error)));
 				});
