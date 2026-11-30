@@ -158,7 +158,7 @@ protected:
       const QUrl url = static_cast<QFileOpenEvent *>(event)->url();
       if (Omnicast::APP_SCHEMES.contains(url.scheme())) {
         IpcCommandHandler handler(m_ctx);
-        if (auto res = handler.handleUrl(url); !res) {
+        if (auto res = handler.handleUrl(url, true); !res) {
           qWarning() << "Failed to handle deeplink" << url.toString() << ":" << res.error();
         }
         return true;

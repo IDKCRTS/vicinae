@@ -619,10 +619,13 @@ public:
   void setup(CLI::App *app) override {
     app->alias("link");
     app->add_option("link", link, "The deeplink to open. See https://docs.vicinae.com/deeplinks")->required();
+    app->add_flag(
+        "--untrusted", untrusted,
+        "The link comes from an untrusted source such as a web page: ask before launching commands");
   }
 
   bool run(CLI::App *) override {
-    if (const auto result = cli::IpcClient::sendDeeplink(link); !result) {
+    if (const auto result = cli::IpcClient::sendDeeplink(link, {}, untrusted); !result) {
       std::println(std::cerr, "Failed to execute deeplink: {}", result.error());
       return false;
     }
@@ -631,6 +634,7 @@ public:
 
 private:
   std::string link;
+  bool untrusted = false;
 };
 
 class LogsCommand : public AbstractCommandLineCommand {

@@ -33,7 +33,7 @@
 #include "services/toast/toast.hpp"
 #include "vicinae.hpp"
 
-std::expected<void, std::string> IpcCommandHandler::handleUrl(const QUrl &url) {
+std::expected<void, std::string> IpcCommandHandler::handleUrl(const QUrl &url, bool untrusted) {
   if (!Omnicast::APP_SCHEMES.contains(url.scheme())) {
     return std::unexpected("Unsupported url scheme " + url.scheme().toStdString());
   }
@@ -175,14 +175,26 @@ std::expected<void, std::string> IpcCommandHandler::handleUrl(const QUrl &url) {
       }
     }
 
-    // an external source (typically a web page) is asking us to run one of the
-    // installed commands with caller-chosen arguments: require explicit user
-    // confirmation before doing anything
     QString argsPreview;
     for (const auto &[key, value] : arguments) {
       argsPreview += QString("  • %1: %2\n").arg(key, value);
     }
-    if (argsPreview.isEmpty()) { argsPreview = "  (none)\n"; }
+
+    LaunchProps props{.arguments = std::move(arguments),
+                      .fallbackText = query.queryItemValue("fallbackText", QUrl::FullyDecoded),
+                      .source = LaunchSource::External};
+
+    if (!untrusted) {
+      if (!m_ctx.navigation->activateEntrypoint(id, {.props = props})) {
+        return std::unexpected("No primary action for this root item");
+      }
+      return {};
+    }
+
+    // the link came through the OS URL handler (typically a web page) and asks
+    // to run an installed command with caller-chosen arguments: require explicit
+    // user confirmation before doing anything
+    if (argsPreview.isEmpty()) { argsPreview = tr("  (none)\n"); }
 
     auto alert = new CallbackAlertWidget();
 
@@ -192,12 +204,8 @@ std::expected<void, std::string> IpcCommandHandler::handleUrl(const QUrl &url) {
                          "source of this request.")
                           .arg(argsPreview));
     alert->setConfirmText(tr("Launch"), SemanticColor::Accent);
-    alert->setCallback([&ctx = m_ctx, id, arguments,
-                        fallbackText = query.queryItemValue("fallbackText", QUrl::FullyDecoded)](bool ok) {
+    alert->setCallback([&ctx = m_ctx, id, props = std::move(props)](bool ok) {
       if (!ok) return;
-
-      LaunchProps props{
-          .arguments = std::move(arguments), .fallbackText = fallbackText, .source = LaunchSource::External};
 
       if (!ctx.navigation->activateEntrypoint(id, {.props = props})) {
         qWarning() << "No primary action for entrypoint" << std::string{id};
@@ -205,8 +213,6 @@ std::expected<void, std::string> IpcCommandHandler::handleUrl(const QUrl &url) {
     });
 
     m_ctx.navigation->setDialog(alert);
-    return {};
-
     return {};
   }
 

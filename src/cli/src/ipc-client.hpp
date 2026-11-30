@@ -56,13 +56,16 @@ public:
   }
 
   static std::expected<ipc::DeeplinkResponse, std::string>
-  sendDeeplink(std::string_view url, const std::vector<std::pair<std::string, std::string>> &query = {}) {
+  sendDeeplink(std::string_view url, const std::vector<std::pair<std::string, std::string>> &query = {},
+               bool untrusted = false) {
     std::string fullUrl{url};
     for (const auto &[idx, arg] : query | vicinae::enumerate) {
       fullUrl.append(std::format("{}{}={}", idx == 0 ? "?" : "&", percentEncodeUriComponent(arg.first),
                                  percentEncodeUriComponent(arg.second)));
     }
-    return connect().and_then([&](IpcClient client) { return client.deeplink({.url = std::move(fullUrl)}); });
+    return connect().and_then([&](IpcClient client) {
+      return client.deeplink({.url = std::move(fullUrl), .untrusted = untrusted});
+    });
   }
 
   std::expected<ipc::DescribeResponse, std::string> describe() {

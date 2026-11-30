@@ -11,5 +11,6 @@ int main(int ac, char **av) {
 
   if (!vicinae::isAppDeeplink(url)) return 1;
 
-  return cli::IpcClient::sendDeeplink(url) ? 0 : 1;
+  // registered as the OS handler for the URL schemes: links may come from any web page
+  return cli::IpcClient::sendDeeplink(url, {}, true) ? 0 : 1;
 }
