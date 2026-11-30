@@ -7,11 +7,9 @@
 #include <windows.h>
 #include <comdef.h>
 #include <sddl.h>
-#include <shellapi.h>
 #include <taskschd.h>
 #include <wrl/client.h>
 #include <filesystem>
-#include <format>
 #include <fstream>
 #include <optional>
 #include <string>
@@ -72,21 +70,6 @@ void removeLegacyRunEntry() {
   settings.remove(VALUE_NAME);
 }
 
-// run schtasks elevated so that it can register the task with
-// TASK_RUNLEVEL_HIGHEST; pops a single UAC prompt
-bool elevatedRegisterTask() {
-  const std::wstring args =
-      std::format(L"/Create /F /TN \"{}\" /SC ONLOGON /RL HIGHEST /TR \"\\\"{}\\\"\"", TASK_NAME, exePath());
-  const auto result = reinterpret_cast<INT_PTR>(
-      ShellExecuteW(nullptr, L"runas", L"schtasks.exe", args.c_str(), nullptr, SW_SHOWNORMAL));
-  if (result <= 32) {
-    qWarning() << "Elevated schtasks registration was declined:"
-               << QString::asprintf("%ld", static_cast<long>(result));
-    return false;
-  }
-  return true;
-}
-
 struct LogonTaskInfo {
   std::wstring path;
   TASK_RUNLEVEL_TYPE runLevel = TASK_RUNLEVEL_LUA;
@@ -141,12 +124,9 @@ std::optional<LogonTaskInfo> registeredLogonTask() {
   return info;
 }
 
-// the launcher must start with the highest privileges the account has so that
-// its keyboard hook keeps working over elevated applications (UIPI).
-// Registering with TASK_RUNLEVEL_HIGHEST requires an elevated caller: ask once
-// through a UAC prompt and let schtasks perform the registration. When the
-// prompt is declined, fall back to a limited task so that autostart keeps
-// working (retry the elevation by toggling the setting off and on).
+// The task runs with limited privileges on purpose: an elevated launcher would
+// hand its admin token to every app, extension and AI tool it starts. Hotkeys
+// over elevated windows are covered by the WM_HOTKEY fallback instead.
 bool registerLogonTask() {
   ComScope com;
   if (!com.ok()) {
@@ -194,7 +174,7 @@ bool registerLogonTask() {
     return false;
   }
   principal->put_LogonType(TASK_LOGON_INTERACTIVE_TOKEN);
-  principal->put_RunLevel(TASK_RUNLEVEL_HIGHEST);
+  principal->put_RunLevel(TASK_RUNLEVEL_LUA);
 
   ComPtr<ITaskSettings> settings;
   hr = def->get_Settings(&settings);
@@ -258,27 +238,14 @@ bool registerLogonTask() {
   hr = folder->RegisterTaskDefinition(_bstr_t(TASK_NAME), def.Get(), TASK_CREATE_OR_UPDATE, _variant_t(),
                                       _variant_t(), TASK_LOGON_INTERACTIVE_TOKEN, _variant_t(),
                                       registered.GetAddressOf());
-  if (SUCCEEDED(hr)) return true;
-
-  if (hr == HRESULT_FROM_WIN32(ERROR_ACCESS_DENIED)) {
-    qWarning() << "Registering an elevated logon task requires elevation, requesting via schtasks";
-    return elevatedRegisterTask();
-  }
-
-  qWarning() << "Failed to register the Vicinae logon task:"
-             << QString::asprintf("0x%08lX", static_cast<unsigned long>(hr));
-
-  // limited autostart is better than no autostart at all
-  principal->put_RunLevel(TASK_RUNLEVEL_LUA);
-  ComPtr<IRegisteredTask> limited;
-  hr = folder->RegisterTaskDefinition(_bstr_t(TASK_NAME), def.Get(), TASK_CREATE_OR_UPDATE, _variant_t(),
-                                      _variant_t(), TASK_LOGON_INTERACTIVE_TOKEN, _variant_t(),
-                                      limited.GetAddressOf());
   if (FAILED(hr)) {
-    qWarning() << "Failed to register the limited Vicinae logon task:"
+    // an elevated task left by an older build can only be replaced by an elevated
+    // process; it gets fixed the next time that task starts us elevated
+    qWarning() << "Failed to register the Vicinae logon task:"
                << QString::asprintf("0x%08lX", static_cast<unsigned long>(hr));
+    return false;
   }
-  return SUCCEEDED(hr);
+  return true;
 }
 
 bool deleteLogonTask() {
@@ -353,11 +320,10 @@ void setLoginItemEnabled(bool enabled) {
     return;
   }
 
-  // nothing to do when the task is already registered for this binary with the
-  // requested run level: re-registering from a non-elevated process would pop a
-  // pointless UAC prompt on every launch
+  // re-register only when the task is missing, points at another binary or is
+  // still the elevated task registered by older builds
   if (const auto info = registeredLogonTask()) {
-    if (info->enabled && info->runLevel == TASK_RUNLEVEL_HIGHEST &&
+    if (info->enabled && info->runLevel == TASK_RUNLEVEL_LUA &&
         _wcsicmp(info->path.c_str(), exePath().c_str()) == 0) {
       std::ofstream{markerPath()} << "1\n";
       return;

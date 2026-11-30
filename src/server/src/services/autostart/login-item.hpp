@@ -4,7 +4,7 @@
 
 /**
  * Platform-neutral access to the "launch at login" setting. Backed by
- * SMAppService on macOS and the per-user Run registry key on Windows.
+ * SMAppService on macOS and a per-user logon task on Windows.
  */
 #if defined(Q_OS_MACOS)
 #include "services/autostart/macos-login-item.hpp"
