@@ -289,6 +289,8 @@ public:
 
 namespace AI {
 
+constexpr auto PROVIDER_TYPES_TR_CONTEXT = "AIProviderTypes";
+
 inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
     {
         .type = "local",
@@ -303,7 +305,7 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "ollama",
         .label = "Ollama",
         .icon = BuiltinIcon::Ollama,
-        .description = "Connect to a local or remote Ollama instance.",
+        .description = QT_TRANSLATE_NOOP("AIProviderTypes", "Connect to a local or remote Ollama instance."),
         .cardinality = Cardinality::Multiple,
         .category = Category::SelfHosted,
         .fields = +[] { return describePreferences<OllamaFields>(); },
@@ -312,7 +314,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "openai",
         .label = "OpenAI",
         .icon = BuiltinIcon::Openai,
-        .description = "OpenAI cloud API. Provides language and transcription models.",
+        .description = QT_TRANSLATE_NOOP("AIProviderTypes",
+                                         "OpenAI cloud API. Provides language and transcription models."),
         .cardinality = Cardinality::Single,
         .category = Category::Cloud,
         .fields = +[] { return describePreferences<OpenAIFields>(); },
@@ -321,7 +324,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "groq",
         .label = "Groq",
         .icon = BuiltinIcon::Groq,
-        .description = "Groq cloud API. Fast open-weight language models and Whisper transcription.",
+        .description = QT_TRANSLATE_NOOP(
+            "AIProviderTypes", "Groq cloud API. Fast open-weight language models and Whisper transcription."),
         .cardinality = Cardinality::Single,
         .category = Category::Cloud,
         .fields = +[] { return describePreferences<GroqFields>(); },
@@ -330,7 +334,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "openrouter",
         .label = "OpenRouter",
         .icon = BuiltinIcon::Openrouter,
-        .description = "OpenRouter cloud API. One key for models from every major vendor.",
+        .description = QT_TRANSLATE_NOOP("AIProviderTypes",
+                                         "OpenRouter cloud API. One key for models from every major vendor."),
         .cardinality = Cardinality::Single,
         .category = Category::Cloud,
         .fields = +[] { return describePreferences<OpenRouterFields>(); },
@@ -339,7 +344,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "mistral",
         .label = "Mistral",
         .icon = BuiltinIcon::Mistral,
-        .description = "Mistral AI cloud API. Provides transcription and language models.",
+        .description = QT_TRANSLATE_NOOP("AIProviderTypes",
+                                         "Mistral AI cloud API. Provides transcription and language models."),
         .cardinality = Cardinality::Single,
         .category = Category::Cloud,
         .fields = +[] { return describePreferences<MistralFields>(); },
@@ -348,7 +354,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "claude-code",
         .label = "Claude Code",
         .icon = BuiltinIcon::ClaudeCode,
-        .description = "Chat with Claude through your Claude Code sign-in. Requires the claude CLI.",
+        .description = QT_TRANSLATE_NOOP(
+            "AIProviderTypes", "Chat with Claude through your Claude Code sign-in. Requires the claude CLI."),
         .cardinality = Cardinality::Single,
         .category = Category::Cli,
         .fields = +[] { return describePreferences<ClaudeCodeFields>(); },
@@ -357,7 +364,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "codex",
         .label = "Codex",
         .icon = BuiltinIcon::Codex,
-        .description = "Chat with OpenAI models through your Codex sign-in. Requires the codex CLI.",
+        .description = QT_TRANSLATE_NOOP(
+            "AIProviderTypes", "Chat with OpenAI models through your Codex sign-in. Requires the codex CLI."),
         .cardinality = Cardinality::Single,
         .category = Category::Cli,
         .fields = +[] { return describePreferences<CodexFields>(); },
@@ -366,7 +374,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "llama-cpp",
         .label = "llama.cpp",
         .icon = BuiltinIcon::LlamaCpp,
-        .description = "A llama-server instance, local or remote. Lists the models it serves.",
+        .description = QT_TRANSLATE_NOOP(
+            "AIProviderTypes", "A llama-server instance, local or remote. Lists the models it serves."),
         .cardinality = Cardinality::Multiple,
         .category = Category::SelfHosted,
         .fields = +[] { return describePreferences<LlamaCppFields>(); },
@@ -375,8 +384,9 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "lemonade",
         .label = "Lemonade",
         .icon = BuiltinIcon::Lemonade,
-        .description =
-            "AMD's local server for language and speech models. Lists the models you have downloaded.",
+        .description = QT_TRANSLATE_NOOP(
+            "AIProviderTypes",
+            "AMD's local server for language and speech models. Lists the models you have downloaded."),
         .cardinality = Cardinality::Multiple,
         .category = Category::SelfHosted,
         .fields = +[] { return describePreferences<LemonadeFields>(); },
@@ -385,7 +395,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "audio-cpp",
         .label = "audio.cpp",
         .icon = BuiltinIcon::Waveform,
-        .description = "Local speech server built on ggml. Provides transcription models.",
+        .description = QT_TRANSLATE_NOOP("AIProviderTypes",
+                                         "Local speech server built on ggml. Provides transcription models."),
         .cardinality = Cardinality::Multiple,
         .category = Category::SelfHosted,
         .fields = +[] { return describePreferences<AudioCppFields>(); },
@@ -394,8 +405,9 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "openai-compatible",
         .label = "OpenAI-compatible",
         .icon = BuiltinIcon::Network,
-        .description =
-            "Any server exposing the OpenAI chat completions API, such as LM Studio, vLLM or llama.cpp.",
+        .description = QT_TRANSLATE_NOOP(
+            "AIProviderTypes",
+            "Any server exposing the OpenAI chat completions API, such as LM Studio, vLLM or llama.cpp."),
         .cardinality = Cardinality::Multiple,
         .category = Category::SelfHosted,
         .fields = +[] { return describePreferences<OpenAICompatibleFields>(); },
@@ -407,6 +419,10 @@ inline const ProviderTypeInfo *findProviderType(std::string_view type) {
     if (info.type == type) return &info;
   }
   return nullptr;
+}
+
+inline QString translatedDescription(const ProviderTypeInfo &info) {
+  return QCoreApplication::translate(PROVIDER_TYPES_TR_CONTEXT, info.description.data());
 }
 
 } // namespace AI
