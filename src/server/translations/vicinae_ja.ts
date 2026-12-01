@@ -238,6 +238,64 @@
     </message>
 </context>
 <context>
+    <name>AIProviderTypes</name>
+    <message>
+        <location filename="../src/services/ai/ai-provider-types.hpp" line="+308"/>
+        <source>Connect to a local or remote Ollama instance.</source>
+        <translation>ローカルまたはリモートのOllamaインスタンスに接続します。</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>OpenAI cloud API. Provides language and transcription models.</source>
+        <translation>OpenAIのクラウドAPIです。言語モデルと文字起こしモデルを利用できます。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Groq cloud API. Fast open-weight language models and Whisper transcription.</source>
+        <translation>GroqのクラウドAPIです。高速なオープンウェイトの言語モデルとWhisperによる文字起こしを利用できます。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>OpenRouter cloud API. One key for models from every major vendor.</source>
+        <translation>OpenRouterのクラウドAPIです。1つのキーで主要ベンダーすべてのモデルを利用できます。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Mistral AI cloud API. Provides transcription and language models.</source>
+        <translation>Mistral AIのクラウドAPIです。文字起こしモデルと言語モデルを利用できます。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Chat with Claude through your Claude Code sign-in. Requires the claude CLI.</source>
+        <translation>Claude Codeのサインインを使ってClaudeとチャットします。claude CLIが必要です。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Chat with OpenAI models through your Codex sign-in. Requires the codex CLI.</source>
+        <translation>Codexのサインインを使ってOpenAIのモデルとチャットします。codex CLIが必要です。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>A llama-server instance, local or remote. Lists the models it serves.</source>
+        <translation>ローカルまたはリモートのllama-serverインスタンスです。提供しているモデルを一覧表示します。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>AMD&apos;s local server for language and speech models. Lists the models you have downloaded.</source>
+        <translation>言語モデルと音声モデル向けのAMD製ローカルサーバーです。ダウンロード済みのモデルを一覧表示します。</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Local speech server built on ggml. Provides transcription models.</source>
+        <translation>ggmlベースのローカル音声サーバーです。文字起こしモデルを利用できます。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Any server exposing the OpenAI chat completions API, such as LM Studio, vLLM or llama.cpp.</source>
+        <translation>LM Studio、vLLM、llama.cppなど、OpenAIのChat Completions APIを提供する任意のサーバーです。</translation>
+    </message>
+</context>
+<context>
     <name>AIProviderView</name>
     <message>
         <location filename="../src/ui/qml/settings/AIProviderView.qml" line="+103"/>
@@ -1100,7 +1158,7 @@
 <context>
     <name>AudioCppFields</name>
     <message>
-        <location filename="../src/services/ai/ai-provider-types.hpp" line="+247"/>
+        <location filename="../src/services/ai/ai-provider-types.hpp" line="-161"/>
         <source>Name</source>
         <translation>名前</translation>
     </message>
