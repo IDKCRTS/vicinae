@@ -22,6 +22,8 @@ struct DictationPreferences {
 };
 
 template <> struct PreferenceSchema<DictationPreferences> {
+  Q_DECLARE_TR_FUNCTIONS(DictationPreferences)
+public:
   PreferenceMeta model{
       .title = tr("Transcription model"),
       .description =
@@ -100,5 +102,4 @@ template <> struct PreferenceSchema<DictationPreferences> {
             return options;
           },
   };
-  Q_DECLARE_TR_FUNCTIONS(DictationPreferences)
 };

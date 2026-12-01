@@ -100,6 +100,8 @@ template <> struct glz::meta<AI::Device> {
 };
 
 template <> struct PreferenceSchema<AI::OllamaFields> {
+  Q_DECLARE_TR_FUNCTIONS(OllamaFields)
+public:
   PreferenceMeta name{
       .title = tr("Name"),
       .description = tr("How this instance is shown in model lists."),
@@ -110,50 +112,55 @@ template <> struct PreferenceSchema<AI::OllamaFields> {
       .description = tr("The address of your Ollama instance."),
       .placeholder = "http://localhost:11434",
   };
-  Q_DECLARE_TR_FUNCTIONS(OllamaFields)
 };
 
 template <> struct PreferenceSchema<AI::OpenAIFields> {
+  Q_DECLARE_TR_FUNCTIONS(OpenAIFields)
+public:
   PreferenceMeta apiKey{
       .title = tr("API Key"),
       .description = tr("Your OpenAI API key. You can create one in the OpenAI platform dashboard."),
       .placeholder = "sk-...",
       .kind = PreferenceMeta::Kind::Password,
   };
-  Q_DECLARE_TR_FUNCTIONS(OpenAIFields)
 };
 
 template <> struct PreferenceSchema<AI::GroqFields> {
+  Q_DECLARE_TR_FUNCTIONS(GroqFields)
+public:
   PreferenceMeta apiKey{
       .title = tr("API Key"),
       .description = tr("Your Groq API key. You can create one in the Groq console."),
       .placeholder = "gsk_...",
       .kind = PreferenceMeta::Kind::Password,
   };
-  Q_DECLARE_TR_FUNCTIONS(GroqFields)
 };
 
 template <> struct PreferenceSchema<AI::OpenRouterFields> {
+  Q_DECLARE_TR_FUNCTIONS(OpenRouterFields)
+public:
   PreferenceMeta apiKey{
       .title = tr("API Key"),
       .description = tr("Your OpenRouter API key. You can create one in your OpenRouter settings."),
       .placeholder = "sk-or-...",
       .kind = PreferenceMeta::Kind::Password,
   };
-  Q_DECLARE_TR_FUNCTIONS(OpenRouterFields)
 };
 
 template <> struct PreferenceSchema<AI::MistralFields> {
+  Q_DECLARE_TR_FUNCTIONS(MistralFields)
+public:
   PreferenceMeta apiKey{
       .title = tr("API Key"),
       .description = tr("Your Mistral AI API key. You can find it in your Mistral dashboard."),
       .placeholder = "sk-...",
       .kind = PreferenceMeta::Kind::Password,
   };
-  Q_DECLARE_TR_FUNCTIONS(MistralFields)
 };
 
 template <> struct PreferenceSchema<AI::OpenAICompatibleFields> {
+  Q_DECLARE_TR_FUNCTIONS(OpenAICompatibleFields)
+public:
   PreferenceMeta name{
       .title = tr("Name"),
       .description = tr("How this server is shown in model lists."),
@@ -172,30 +179,33 @@ template <> struct PreferenceSchema<AI::OpenAICompatibleFields> {
       .kind = PreferenceMeta::Kind::Password,
       .required = false,
   };
-  Q_DECLARE_TR_FUNCTIONS(OpenAICompatibleFields)
 };
 
 template <> struct PreferenceSchema<AI::ClaudeCodeFields> {
+  Q_DECLARE_TR_FUNCTIONS(ClaudeCodeFields)
+public:
   PreferenceMeta executable{
       .title = tr("Executable"),
       .description = tr("Path to the claude executable. Leave empty to find it automatically."),
       .placeholder = "claude",
       .required = false,
   };
-  Q_DECLARE_TR_FUNCTIONS(ClaudeCodeFields)
 };
 
 template <> struct PreferenceSchema<AI::CodexFields> {
+  Q_DECLARE_TR_FUNCTIONS(CodexFields)
+public:
   PreferenceMeta executable{
       .title = tr("Executable"),
       .description = tr("Path to the codex executable. Leave empty to find it automatically."),
       .placeholder = "codex",
       .required = false,
   };
-  Q_DECLARE_TR_FUNCTIONS(CodexFields)
 };
 
 template <> struct PreferenceSchema<AI::LlamaCppFields> {
+  Q_DECLARE_TR_FUNCTIONS(LlamaCppFields)
+public:
   PreferenceMeta name{
       .title = tr("Name"),
       .description = tr("How this server is shown in model lists."),
@@ -206,10 +216,11 @@ template <> struct PreferenceSchema<AI::LlamaCppFields> {
       .description = tr("The address of your llama-server instance."),
       .placeholder = "http://localhost:8080",
   };
-  Q_DECLARE_TR_FUNCTIONS(LlamaCppFields)
 };
 
 template <> struct PreferenceSchema<AI::LemonadeFields> {
+  Q_DECLARE_TR_FUNCTIONS(LemonadeFields)
+public:
   PreferenceMeta name{
       .title = tr("Name"),
       .description = tr("How this server is shown in model lists."),
@@ -227,10 +238,11 @@ template <> struct PreferenceSchema<AI::LemonadeFields> {
       .kind = PreferenceMeta::Kind::Password,
       .required = false,
   };
-  Q_DECLARE_TR_FUNCTIONS(LemonadeFields)
 };
 
 template <> struct PreferenceSchema<AI::AudioCppFields> {
+  Q_DECLARE_TR_FUNCTIONS(AudioCppFields)
+public:
   PreferenceMeta name{
       .title = tr("Name"),
       .description = tr("How this server is shown in model lists."),
@@ -241,10 +253,11 @@ template <> struct PreferenceSchema<AI::AudioCppFields> {
       .description = tr("The address of your audio.cpp server."),
       .placeholder = "http://localhost:8080",
   };
-  Q_DECLARE_TR_FUNCTIONS(AudioCppFields)
 };
 
 template <> struct PreferenceSchema<AI::LocalFields> {
+  Q_DECLARE_TR_FUNCTIONS(LocalFields)
+public:
   PreferenceMeta keepLoaded{
       .title = tr("Keep models loaded"),
       .description = tr("How long a model stays in memory after its last use."),
@@ -272,7 +285,6 @@ template <> struct PreferenceSchema<AI::LocalFields> {
             };
           },
   };
-  Q_DECLARE_TR_FUNCTIONS(LocalFields)
 };
 
 namespace AI {
