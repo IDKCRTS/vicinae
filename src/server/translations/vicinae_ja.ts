@@ -442,12 +442,12 @@
     <message>
         <location line="+1"/>
         <source>Default uses the standard macOS keys (arrows, Ctrl+N/P); Vim uses Ctrl+J/K and Ctrl+H/L; Emacs uses Ctrl+N/P and Ctrl+Opt+B/F for navigation, plus Emacs editing in the search bar.</source>
-        <translation>標準ではmacOSの標準キー（矢印キー、Ctrl+N/P）を使用します。VimではCtrl+J/KとCtrl+H/L、EmacsではCtrl+N/PとCtrl+Opt+B/Fで移動します。Emacsでは検索欄の編集にもEmacsのキー操作を使用します。</translation>
+        <translation>「標準」ではmacOSの一般的なキー（矢印キー、Ctrl+N/P）、「Vim」ではCtrl+J/KとCtrl+H/L、「Emacs」ではCtrl+N/PとCtrl+Opt+B/Fで移動します。「Emacs」では検索欄の編集にもEmacsのキー操作を使用します。</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Default and Vim use Ctrl+J/K and Ctrl+H/L; Emacs uses Ctrl+N/P and Ctrl+Alt+B/F for navigation, plus Emacs editing in the search bar.</source>
-        <translation>標準とVimではCtrl+J/KとCtrl+H/Lで移動します。EmacsではCtrl+N/PとCtrl+Alt+B/Fで移動し、検索欄の編集にもEmacsのキー操作を使用します。</translation>
+        <translation>「標準」と「Vim」ではCtrl+J/KとCtrl+H/L、「Emacs」ではCtrl+N/PとCtrl+Alt+B/Fで移動します。「Emacs」では検索欄の編集にもEmacsのキー操作を使用します。</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -802,7 +802,7 @@
     <message>
         <location line="+1"/>
         <source>Let the status bar float over the content, which stays slightly visible under it. Disable to keep the content strictly above the status bar.</source>
-        <translation>ステータスバーをコンテンツに重ね、背後の内容を薄く表示します。無効にするとコンテンツはステータスバーの上端まで表示されます。</translation>
+        <translation>ステータスバーをコンテンツに重ね、背後の内容を薄く表示します。無効にすると、コンテンツがステータスバーに重ならないように表示します。</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -1291,7 +1291,7 @@
     <message>
         <location filename="../src/builtins/browser/browser-bookmarks-model.hpp" line="+21"/>
         <source>Bookmarks ({count})</source>
-        <translation>ブックマーク ({count})</translation>
+        <translation>ブックマーク（{count}）</translation>
     </message>
 </context>
 <context>
@@ -1352,7 +1352,7 @@
     <message>
         <location line="+10"/>
         <source>Allow the Vicinae browser extension to read your bookmarks. Your browser will ask you to confirm.</source>
-        <translation>Vicinaeブラウザー拡張機能によるブックマークの読み取りを許可します。ブラウザーで確認を求められます。</translation>
+        <translation>Vicinaeブラウザー拡張機能によるブックマークの読み取りを許可してください。ブラウザーで確認を求められます。</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -1468,7 +1468,7 @@
     <message>
         <location line="+1"/>
         <source>Your entire browsing history in %1 will be deleted. This cannot be undone.</source>
-        <translation>%1でのブラウジング履歴をすべて削除します。この操作は取り消せません。</translation>
+        <translation>%1の閲覧履歴をすべて削除します。この操作は取り消せません。</translation>
     </message>
     <message>
         <location line="+8"/>
@@ -1483,12 +1483,12 @@
     <message>
         <location filename="../src/builtins/browser/browser-history-model.hpp" line="+22"/>
         <source>History ({count}+)</source>
-        <translation>履歴 ({count}+)</translation>
+        <translation>履歴（{count}+）</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>History ({count})</source>
-        <translation>履歴 ({count})</translation>
+        <translation>履歴（{count}）</translation>
     </message>
 </context>
 <context>
@@ -1544,7 +1544,7 @@
     <message>
         <location line="+10"/>
         <source>Allow the Vicinae browser extension to read your browsing history. Your browser will ask you to confirm.</source>
-        <translation>Vicinaeブラウザー拡張機能による閲覧履歴の読み取りを許可します。ブラウザーで確認を求められます。</translation>
+        <translation>Vicinaeブラウザー拡張機能による閲覧履歴の読み取りを許可してください。ブラウザーで確認を求められます。</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -1669,7 +1669,7 @@
     <message>
         <location filename="../src/builtins/browser/browser-tabs-view-host.cpp" line="+12"/>
         <source>Search, focus and close tabs</source>
-        <translation>タブの検索・切り替え・終了</translation>
+        <translation>タブを検索して切り替えたり閉じたりできます</translation>
     </message>
 </context>
 <context>
@@ -2038,7 +2038,7 @@
     <message>
         <location line="+96"/>
         <source>Conversation title</source>
-        <translation>会話タイトル</translation>
+        <translation>会話のタイトル</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -2095,7 +2095,7 @@
     <message>
         <location line="-18"/>
         <source>Conversation title</source>
-        <translation>会話タイトル</translation>
+        <translation>会話のタイトル</translation>
     </message>
     <message>
         <location line="+30"/>
@@ -2196,7 +2196,7 @@
     <message>
         <location line="+1"/>
         <source>Your entire browsing history in %1 will be deleted. This cannot be undone.</source>
-        <translation>%1でのブラウジング履歴をすべて削除します。この操作は取り消せません。</translation>
+        <translation>%1の閲覧履歴をすべて削除します。この操作は取り消せません。</translation>
     </message>
     <message>
         <location line="+15"/>
@@ -2285,17 +2285,17 @@
     <message>
         <location line="+1"/>
         <source>Find entries in your clipboard history.</source>
-        <translation>クリップボード履歴のエントリを検索します。</translation>
+        <translation>クリップボード履歴の項目を検索します。</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Read Clipboard Entry</source>
-        <translation>クリップボードのエントリを読み取る</translation>
+        <translation>クリップボードの項目を読み取る</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Read the full text of a clipboard history entry.</source>
-        <translation>クリップボード履歴のエントリの全文を読み取ります。</translation>
+        <translation>クリップボード履歴の項目の全文を読み取ります。</translation>
     </message>
 </context>
 <context>
@@ -2520,7 +2520,7 @@
     <message>
         <location line="+4"/>
         <source>Never</source>
-        <translation>なし</translation>
+        <translation>無期限</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2689,7 +2689,7 @@
     <message>
         <location line="+2"/>
         <source>Reopen and continue previous AI conversations.</source>
-        <translation>過去のAI会話を開き直して続きを行えます。</translation>
+        <translation>過去のAI会話を開いて、続きから再開します。</translation>
     </message>
 </context>
 <context>
@@ -3304,7 +3304,7 @@ npm run dev
     <message>
         <location line="+10"/>
         <source>Fix grammar and remove filler words. Keep my wording.</source>
-        <translation>文法を直して言い淀みを取り除きます。言葉遣いはそのまま使います。</translation>
+        <translation>文法を直し、言い淀みを取り除いてください。言葉遣いは変えないでください。</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -3334,7 +3334,7 @@ npm run dev
     <message>
         <location line="+3"/>
         <source>Use as default</source>
-        <translation>デフォルトとして使用</translation>
+        <translation>既定に設定</translation>
     </message>
 </context>
 <context>
@@ -3453,7 +3453,7 @@ npm run dev
     <message>
         <location line="+11"/>
         <source>Default</source>
-        <translation>標準</translation>
+        <translation>既定</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -3489,12 +3489,12 @@ npm run dev
     <message>
         <location line="-28"/>
         <source>Stop Using as Default</source>
-        <translation>デフォルトとして使用をやめる</translation>
+        <translation>既定の設定を解除</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Use as Default</source>
-        <translation>デフォルトとして使用</translation>
+        <translation>既定に設定</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -3524,7 +3524,7 @@ npm run dev
     <message>
         <location filename="../src/builtins/dictation/styles-view-host.hpp" line="+39"/>
         <source>Styles ({count})</source>
-        <translation>スタイル ({count})</translation>
+        <translation>スタイル（{count}）</translation>
     </message>
 </context>
 <context>
@@ -3989,7 +3989,7 @@ Find the full stacktrace below. You can also directly copy it from the action me
     <message>
         <location line="+1"/>
         <source>Find files on your computer by name.</source>
-        <translation>名前を指定してPC内のファイルを検索します。</translation>
+        <translation>コンピューター上のファイルを名前で検索します。</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -4554,7 +4554,7 @@ Find the full stacktrace below. You can also directly copy it from the action me
 Identifier: %1</source>
         <translation>拡張機能はVicinaeと同じ権限で動作し、あなたのデータにアクセスできます。信頼できる提供元の拡張機能のみインストールしてください。
 
-識別子： %1</translation>
+識別子：%1</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -4602,7 +4602,7 @@ Identifier: %1</source>
     <message>
         <location line="+7"/>
         <source>An update is already in progress</source>
-        <translation>更新はすでに実行中です</translation>
+        <translation>更新は既に実行中です</translation>
     </message>
 </context>
 <context>
@@ -4673,7 +4673,7 @@ Identifier: %1</source>
 
 %1
 Only continue if you trust the source of this request.</source>
-        <translation>外部アプリケーションまたはウェブサイトが、以下の引数でこのコマンドの起動を要求しました:
+        <translation>外部アプリケーションまたはウェブサイトが、以下の引数でこのコマンドの起動を要求しました：
 
 %1
 要求元を信頼できる場合のみ続行してください。</translation>
@@ -5725,7 +5725,7 @@ Back to command in an instant...</source>
     <message>
         <location line="+6"/>
         <source>Copy Refresh Token</source>
-        <translation>更新トークンをコピー</translation>
+        <translation>リフレッシュトークンをコピー</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -5973,7 +5973,7 @@ Back to command in an instant...</source>
     <message>
         <location line="-36"/>
         <source>Open Location</source>
-        <translation>保存場所を開く</translation>
+        <translation>場所を開く</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -6130,7 +6130,7 @@ Back to command in an instant...</source>
     <message>
         <location line="+1"/>
         <source>Pick up your most recent AI conversation.</source>
-        <translation>最近のAI会話を再開します。</translation>
+        <translation>最新のAI会話を再開します。</translation>
     </message>
 </context>
 <context>
@@ -6419,7 +6419,7 @@ Back to command in an instant...</source>
     <message>
         <location line="+1"/>
         <source>Power off, suspend, sleep, hibernate your computer.</source>
-        <translation>PCの電源オフ、サスペンド、スリープ、休止状態への移行を行います。</translation>
+        <translation>コンピューターの電源オフ、サスペンド、スリープ、休止状態への移行を行います。</translation>
     </message>
 </context>
 <context>
@@ -6535,7 +6535,7 @@ Back to command in an instant...</source>
     <message>
         <location line="+5"/>
         <source>Default model</source>
-        <translation>デフォルトモデル</translation>
+        <translation>既定のモデル</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -7404,7 +7404,7 @@ Vicinae独自の[Extension Store](vicinae://launch/core/store)もあります。
     <message>
         <location line="+13"/>
         <source>Cannot paste</source>
-        <translation>貼り付けできません</translation>
+        <translation>貼り付けられません</translation>
     </message>
     <message>
         <location line="+0"/>
@@ -8413,7 +8413,7 @@ Vicinae独自の[Extension Store](vicinae://launch/core/store)もあります。
         <location filename="../src/services/snippet/snippet-db.cpp" line="+76"/>
         <location line="+87"/>
         <source>keyword already assigned to &quot;%1&quot;</source>
-        <translation>キーワードはすでに「%1」に割り当てられています</translation>
+        <translation>キーワードは既に「%1」に割り当てられています</translation>
     </message>
     <message>
         <location line="-80"/>
@@ -8515,7 +8515,7 @@ Vicinae独自の[Extension Store](vicinae://launch/core/store)もあります。
     <message>
         <location line="+1"/>
         <source>Restrict the keyword and voice phrase to specific applications. By default, they work everywhere.</source>
-        <translation>キーワードと音声フレーズを特定のアプリに限定します。デフォルトではすべてのアプリで有効です。</translation>
+        <translation>キーワードと音声フレーズを特定のアプリに限定します。既定ではすべてのアプリで有効です。</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -8922,7 +8922,7 @@ Vicinae独自の[Extension Store](vicinae://launch/core/store)もあります。
     <message>
         <location line="+1"/>
         <source>Run shell commands on your computer.</source>
-        <translation>PCでシェルコマンドを実行します。</translation>
+        <translation>コンピューターでシェルコマンドを実行します。</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -9252,7 +9252,7 @@ Vicinae独自の[Extension Store](vicinae://launch/core/store)もあります。
     <message>
         <location line="+11"/>
         <source>Could not paste, copied to clipboard</source>
-        <translation>貼り付けできなかったため、クリップボードにコピーしました</translation>
+        <translation>貼り付けられなかったため、クリップボードにコピーしました</translation>
     </message>
     <message>
         <location line="+25"/>
@@ -9277,7 +9277,7 @@ Vicinae独自の[Extension Store](vicinae://launch/core/store)もあります。
     <message>
         <location line="+1"/>
         <source>Dictation needs a speech model before it can turn your voice into text. Install one that runs on this machine, or add an AI provider that offers transcription.</source>
-        <translation>ディクテーションが音声をテキストに変換するには音声モデルが必要です。このPCで動作するモデルをインストールするか、文字起こしに対応したAIプロバイダーを追加してください。</translation>
+        <translation>ディクテーションが音声をテキストに変換するには音声モデルが必要です。このコンピューターで動作するモデルをインストールするか、文字起こしに対応したAIプロバイダーを追加してください。</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -9334,7 +9334,7 @@ Vicinae独自の[Extension Store](vicinae://launch/core/store)もあります。
     <message>
         <location filename="../src/services/dictation/transcription-session.cpp" line="+46"/>
         <source>Microphone stopped</source>
-        <translation>マイクが停止されました</translation>
+        <translation>マイクが停止しました</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -9564,7 +9564,7 @@ Vicinae独自の[Extension Store](vicinae://launch/core/store)もあります。
     <message>
         <location line="+1"/>
         <source>Read the default and current Vicinae configuration.</source>
-        <translation>Vicinaeのデフォルト設定と現在の設定を読み取ります。</translation>
+        <translation>Vicinaeの既定の設定と現在の設定を読み取ります。</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -9862,7 +9862,7 @@ Vicinae Extension Storeでは、主要な開発メンバーが承認したコミ
     <message>
         <location line="+10"/>
         <source>Words ({count})</source>
-        <translation>単語 ({count})</translation>
+        <translation>単語（{count}）</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -10556,7 +10556,7 @@ Vicinae Extension Storeでは、主要な開発メンバーが承認したコミ
     <message>
         <location line="+1"/>
         <source>Location</source>
-        <translation>場所</translation>
+        <translation>位置情報</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -11471,7 +11471,7 @@ Vicinae Extension Storeでは、主要な開発メンバーが承認したコミ
         <location line="+4"/>
         <location line="+5"/>
         <source>Already bound to &quot;%1&quot;</source>
-        <translation>すでに「%1」に割り当て済みです</translation>
+        <translation>既に「%1」に割り当て済みです</translation>
     </message>
 </context>
 <context>
