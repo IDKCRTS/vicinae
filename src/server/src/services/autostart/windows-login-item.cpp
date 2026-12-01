@@ -73,24 +73,57 @@ void removeLegacyRunEntry() {
 }
 
 // run schtasks elevated so that it can register the task with
-// TASK_RUNLEVEL_HIGHEST; pops a single UAC prompt
-bool elevatedRegisterTask() {
-  const std::wstring args =
-      std::format(L"/Create /F /TN \"{}\" /SC ONLOGON /RL HIGHEST /TR \"\\\"{}\\\"\"", TASK_NAME, exePath());
-  const auto result = reinterpret_cast<INT_PTR>(
-      ShellExecuteW(nullptr, L"runas", L"schtasks.exe", args.c_str(), nullptr, SW_SHOWNORMAL));
-  if (result <= 32) {
-    qWarning() << "Elevated schtasks registration was declined:"
-               << QString::asprintf("%ld", static_cast<long>(result));
+// TASK_RUNLEVEL_HIGHEST; pops a single UAC prompt. The definition is handed
+// over as XML so that the elevated task gets exactly the same settings
+// (no time limit, battery, per-user trigger) as one registered through COM.
+bool elevatedRegisterTask(ITaskDefinition *def) {
+  BSTR xml = nullptr;
+  if (FAILED(def->get_XmlText(&xml))) {
+    qWarning() << "Failed to serialize the logon task definition";
     return false;
   }
-  return true;
+  const auto xmlPath = std::filesystem::temp_directory_path() / "vicinae-logon-task.xml";
+  {
+    // the XML declares UTF-16, which is also what schtasks expects
+    std::ofstream ofs(xmlPath, std::ios::binary | std::ios::trunc);
+    ofs.write("\xFF\xFE", 2);
+    ofs.write(reinterpret_cast<const char *>(xml), static_cast<std::streamsize>(SysStringByteLen(xml)));
+  }
+  SysFreeString(xml);
+
+  const std::wstring args = std::format(L"/Create /F /TN \"{}\" /XML \"{}\"", TASK_NAME, xmlPath.wstring());
+  SHELLEXECUTEINFOW info{.cbSize = sizeof(SHELLEXECUTEINFOW),
+                         .fMask = SEE_MASK_NOCLOSEPROCESS,
+                         .lpVerb = L"runas",
+                         .lpFile = L"schtasks.exe",
+                         .lpParameters = args.c_str(),
+                         .nShow = SW_HIDE};
+  if (!ShellExecuteExW(&info) || !info.hProcess) {
+    qWarning() << "Elevated schtasks registration was declined:" << GetLastError();
+    std::error_code ec;
+    std::filesystem::remove(xmlPath, ec);
+    return false;
+  }
+
+  DWORD code = 1;
+  if (WaitForSingleObject(info.hProcess, 30'000) == WAIT_OBJECT_0) {
+    GetExitCodeProcess(info.hProcess, &code);
+  }
+  CloseHandle(info.hProcess);
+  std::error_code ec;
+  std::filesystem::remove(xmlPath, ec);
+
+  if (code != 0) qWarning() << "Elevated schtasks registration failed with exit code" << code;
+  return code == 0;
 }
 
 struct LogonTaskInfo {
   std::wstring path;
   TASK_RUNLEVEL_TYPE runLevel = TASK_RUNLEVEL_LUA;
   bool enabled = false;
+  // tasks registered by older builds through plain schtasks were killed after
+  // 72h and did not start on battery
+  bool settingsCurrent = false;
 };
 
 // state of the registered task, or nullopt when it does not exist
@@ -126,6 +159,15 @@ std::optional<LogonTaskInfo> registeredLogonTask() {
   TASK_RUNLEVEL_TYPE level = TASK_RUNLEVEL_LUA;
   principal->get_RunLevel(&level);
   info.runLevel = level;
+
+  ComPtr<ITaskSettings> settings;
+  if (FAILED(def->get_Settings(&settings))) return std::nullopt;
+  VARIANT_BOOL noBattery = VARIANT_TRUE;
+  settings->get_DisallowStartIfOnBatteries(&noBattery);
+  BSTR limit = nullptr;
+  settings->get_ExecutionTimeLimit(&limit);
+  info.settingsCurrent = noBattery == VARIANT_FALSE && limit && std::wstring_view(limit) == L"PT0S";
+  SysFreeString(limit);
 
   ComPtr<IActionCollection> actions;
   if (FAILED(def->get_Actions(&actions))) return std::nullopt;
@@ -262,11 +304,16 @@ bool registerLogonTask() {
 
   if (hr == HRESULT_FROM_WIN32(ERROR_ACCESS_DENIED)) {
     qWarning() << "Registering an elevated logon task requires elevation, requesting via schtasks";
-    return elevatedRegisterTask();
+    if (elevatedRegisterTask(def.Get())) return true;
+  } else {
+    qWarning() << "Failed to register the Vicinae logon task:"
+               << QString::asprintf("0x%08lX", static_cast<unsigned long>(hr));
   }
 
-  qWarning() << "Failed to register the Vicinae logon task:"
-             << QString::asprintf("0x%08lX", static_cast<unsigned long>(hr));
+  // never downgrade a task that already works, e.g. an elevated one from an older build
+  if (ComPtr<IRegisteredTask> existing; SUCCEEDED(folder->GetTask(_bstr_t(TASK_NAME), &existing))) {
+    return false;
+  }
 
   // limited autostart is better than no autostart at all
   principal->put_RunLevel(TASK_RUNLEVEL_LUA);
@@ -357,7 +404,7 @@ void setLoginItemEnabled(bool enabled) {
   // requested run level: re-registering from a non-elevated process would pop a
   // pointless UAC prompt on every launch
   if (const auto info = registeredLogonTask()) {
-    if (info->enabled && info->runLevel == TASK_RUNLEVEL_HIGHEST &&
+    if (info->enabled && info->runLevel == TASK_RUNLEVEL_HIGHEST && info->settingsCurrent &&
         _wcsicmp(info->path.c_str(), exePath().c_str()) == 0) {
       std::ofstream{markerPath()} << "1\n";
       return;
