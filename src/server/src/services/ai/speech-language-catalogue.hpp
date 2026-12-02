@@ -18,7 +18,8 @@ namespace SpeechLanguageCatalogue {
 
 constexpr auto TRANSLATION_CONTEXT = "SpeechLanguageCatalogue";
 
-// Registered with lupdate as an alias of QT_TRANSLATE_NOOP in the translations target.
+// Registered with lupdate as an alias of QT_TR_NOOP, which takes the context from the enclosing
+// namespace, so only use it inside this namespace.
 #define SPEECH_LANGUAGE_TR(text) QT_TRANSLATE_NOOP("SpeechLanguageCatalogue", text)
 
 // clang-format off

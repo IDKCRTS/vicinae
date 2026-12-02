@@ -38,7 +38,8 @@ namespace LocalModelCatalogue {
 
 constexpr auto TRANSLATION_CONTEXT = "LocalModelCatalogue";
 
-// Registered with lupdate as an alias of QT_TRANSLATE_NOOP in the translations target.
+// Registered with lupdate as an alias of QT_TR_NOOP, which takes the context from the enclosing
+// namespace, so only use it inside this namespace.
 #define LOCAL_MODEL_TR(text) QT_TRANSLATE_NOOP("LocalModelCatalogue", text)
 
 constexpr auto WHISPER_REPO = std::string_view("ggerganov/whisper.cpp");
