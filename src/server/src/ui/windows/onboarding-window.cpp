@@ -58,6 +58,7 @@ bool OnboardingWindow::shouldShow() {
 bool OnboardingWindow::loginItemSupported() const { return vicinae::autostart::isLoginItemSupported(); }
 
 void OnboardingWindow::setLoginItemEnabled(bool enabled) {
+  qInfo() << "Launch at login set to" << enabled << "from the onboarding";
   vicinae::autostart::setLoginItemEnabled(enabled);
   const bool effective = vicinae::autostart::isLoginItemEnabled();
   if (effective != m_loginItemEnabled) {

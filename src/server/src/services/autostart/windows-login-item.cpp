@@ -374,7 +374,8 @@ bool deleteLogonTask() {
 // the marker file stores the desired state ("1" or "0"): failed registrations
 // are retried on the next launch, while an explicit opt-out is respected
 void registerLoginItemOnce() {
-  std::ifstream ifs(markerPath(), std::ios::binary);
+  // text mode: the marker is written in text mode, so a binary read would keep the CR of CRLF
+  std::ifstream ifs(markerPath());
   std::string want;
   std::getline(ifs, want);
 
@@ -395,6 +396,7 @@ void setLoginItemEnabled(bool enabled) {
   removeLegacyRunEntry();
 
   if (!enabled) {
+    if (registeredLogonTask()) qInfo() << "Launch at login is disabled, removing the Vicinae logon task";
     deleteLogonTask();
     std::ofstream{markerPath()} << "0\n";
     return;

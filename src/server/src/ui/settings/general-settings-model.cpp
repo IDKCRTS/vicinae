@@ -173,6 +173,7 @@ void GeneralSettingsModel::setShowUpdateNotice(bool v) {
 bool GeneralSettingsModel::launchAtLogin() const { return vicinae::autostart::isLoginItemEnabled(); }
 
 void GeneralSettingsModel::setLaunchAtLogin(bool v) {
+  qInfo() << "Launch at login set to" << v << "from the settings";
   vicinae::autostart::setLoginItemEnabled(v);
   emit launchAtLoginChanged();
 }
