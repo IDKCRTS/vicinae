@@ -7,13 +7,12 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
-// before shellapi.h, so the ShellExecute macro does not rename IShellDispatch2::ShellExecute
-#include <exdisp.h>
-#include <shldisp.h>
 #include <shlobj.h>
 #include <shellapi.h>
 #include <shlwapi.h>
 #include <shobjidl_core.h>
+#include <exdisp.h>
+#include <shldisp.h>
 #include <servprov.h>
 #include <propsys.h>
 #include <initguid.h> // defines the BHID_*/PKEY_* GUIDs below in this TU
@@ -310,6 +309,20 @@ bool launchElevated(const std::wstring &target, const std::wstring &params, cons
   return reinterpret_cast<INT_PTR>(ret) > 32;
 }
 
+// shldisp.h declares ShellExecuteW instead when shellapi.h's ShellExecute macro was defined before it
+#pragma push_macro("ShellExecute")
+#undef ShellExecute
+template <typename Dispatch>
+HRESULT invokeShellExecute(Dispatch &shell, BSTR file, VARIANT args, VARIANT dir, VARIANT operation,
+                           VARIANT show) {
+  if constexpr (requires { &Dispatch::ShellExecuteW; }) {
+    return shell.ShellExecuteW(file, args, dir, operation, show);
+  } else {
+    return shell.ShellExecute(file, args, dir, operation, show);
+  }
+}
+#pragma pop_macro("ShellExecute")
+
 bool processIsElevated() {
   static const bool elevated = [] {
     HANDLE token = nullptr;
@@ -365,11 +378,9 @@ bool shellExecuteFromDesktop(const std::wstring &target, const std::wstring &par
   const auto optional = [](const std::wstring &value) {
     return value.empty() ? _variant_t() : _variant_t(value.c_str());
   };
-#pragma push_macro("ShellExecute")
-#undef ShellExecute
-  return SUCCEEDED(shell->ShellExecute(_bstr_t(target.c_str()), optional(params), optional(workdir),
-                                       _variant_t(L"open"), _variant_t(static_cast<long>(SW_SHOWNORMAL))));
-#pragma pop_macro("ShellExecute")
+  return SUCCEEDED(invokeShellExecute(*shell.Get(), _bstr_t(target.c_str()), optional(params),
+                                      optional(workdir), _variant_t(L"open"),
+                                      _variant_t(static_cast<long>(SW_SHOWNORMAL))));
 }
 
 bool shellOpen(bool asStandardUser, const std::wstring &target, const std::wstring &params = {},
