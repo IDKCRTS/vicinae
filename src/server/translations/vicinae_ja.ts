@@ -650,7 +650,27 @@
         <translation>アプリの読み込み元フォルダーです。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+4"/>
+        <source>Launch apps without administrator privileges</source>
+        <translation>アプリを管理者権限なしで起動</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>When Vicinae runs as administrator, launch apps with standard privileges so that they accept drag and drop from File Explorer.</source>
+        <translation>Vicinaeを管理者として実行しているときも、アプリは通常の権限で起動します。エクスプローラーからのドラッグ＆ドロップを受け付けられるようになります。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Apps that keep administrator privileges</source>
+        <translation>管理者権限を引き継ぐアプリ</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>When Vicinae runs as administrator, these apps are launched as administrator too.</source>
+        <translation>Vicinaeを管理者として実行しているとき、これらのアプリも管理者として起動します。</translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>Directories applications are sourced from. System directories are always scanned and cannot be removed.</source>
         <translation>アプリの読み込み元フォルダーです。システムフォルダーは常に検索され、除外できません。</translation>
     </message>

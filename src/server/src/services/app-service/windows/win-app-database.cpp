@@ -11,11 +11,15 @@
 #include <shellapi.h>
 #include <shlwapi.h>
 #include <shobjidl_core.h>
+#include <exdisp.h>
+#include <shldisp.h>
+#include <servprov.h>
 #include <propsys.h>
 #include <initguid.h> // defines the BHID_*/PKEY_* GUIDs below in this TU
 #include <shlguid.h>
 #include <propkey.h>
 #include <wrl/client.h>
+#include <comdef.h>
 
 #include <winrt/Windows.Foundation.h>
 #include <winrt/Windows.Foundation.Collections.h>
@@ -305,6 +309,97 @@ bool launchElevated(const std::wstring &target, const std::wstring &params, cons
   return reinterpret_cast<INT_PTR>(ret) > 32;
 }
 
+// shldisp.h declares ShellExecuteW instead when shellapi.h's ShellExecute macro was defined before it
+#pragma push_macro("ShellExecute")
+#undef ShellExecute
+template <typename Dispatch>
+HRESULT invokeShellExecute(Dispatch &shell, BSTR file, VARIANT args, VARIANT dir, VARIANT operation,
+                           VARIANT show) {
+  if constexpr (requires { &Dispatch::ShellExecuteW; }) {
+    return shell.ShellExecuteW(file, args, dir, operation, show);
+  } else {
+    return shell.ShellExecute(file, args, dir, operation, show);
+  }
+}
+#pragma pop_macro("ShellExecute")
+
+bool processIsElevated() {
+  static const bool elevated = [] {
+    HANDLE token = nullptr;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) return false;
+    TOKEN_ELEVATION elevation = {};
+    DWORD size = 0;
+    const bool ok = GetTokenInformation(token, TokenElevation, &elevation, sizeof(elevation), &size) != 0;
+    CloseHandle(token);
+    return ok && elevation.TokenIsElevated != 0;
+  }();
+  return elevated;
+}
+
+// Asks the desktop's Explorer to run the target, so it gets Explorer's unelevated token.
+// https://devblogs.microsoft.com/oldnewthing/20131118-00/?p=2643
+bool shellExecuteFromDesktop(const std::wstring &target, const std::wstring &params,
+                             const std::wstring &workdir) {
+  ComPtr<IShellWindows> windows;
+  if (FAILED(CoCreateInstance(CLSID_ShellWindows, nullptr, CLSCTX_LOCAL_SERVER, IID_PPV_ARGS(&windows)))) {
+    return false;
+  }
+
+  _variant_t location;
+  long hwnd = 0;
+  ComPtr<IDispatch> desktop;
+  if (windows->FindWindowSW(&location, &location, SWC_DESKTOP, &hwnd, SWFO_NEEDDISPATCH, &desktop) != S_OK ||
+      !desktop) {
+    return false;
+  }
+
+  ComPtr<IServiceProvider> provider;
+  ComPtr<IShellBrowser> browser;
+  ComPtr<IShellView> view;
+  ComPtr<IDispatch> background;
+  ComPtr<IShellFolderViewDual> folderView;
+  ComPtr<IDispatch> application;
+  ComPtr<IShellDispatch2> shell;
+  if (FAILED(desktop.As(&provider)) ||
+      FAILED(provider->QueryService(SID_STopLevelBrowser, IID_PPV_ARGS(&browser))) ||
+      FAILED(browser->QueryActiveShellView(&view)) ||
+      FAILED(view->GetItemObject(SVGIO_BACKGROUND, IID_PPV_ARGS(&background))) ||
+      FAILED(background.As(&folderView)) || FAILED(folderView->get_Application(&application)) ||
+      FAILED(application.As(&shell))) {
+    return false;
+  }
+
+  // Explorer is not the foreground process: without this the new window can open behind others
+  DWORD shellPid = 0;
+  if (GetWindowThreadProcessId(reinterpret_cast<HWND>(static_cast<LONG_PTR>(hwnd)), &shellPid) && shellPid) {
+    AllowSetForegroundWindow(shellPid);
+  }
+
+  const auto optional = [](const std::wstring &value) {
+    return value.empty() ? _variant_t() : _variant_t(value.c_str());
+  };
+  return SUCCEEDED(invokeShellExecute(*shell.Get(), _bstr_t(target.c_str()), optional(params),
+                                      optional(workdir), _variant_t(L"open"),
+                                      _variant_t(static_cast<long>(SW_SHOWNORMAL))));
+}
+
+bool shellOpen(bool asStandardUser, const std::wstring &target, const std::wstring &params = {},
+               const std::wstring &workdir = {}) {
+  if (asStandardUser) {
+    if (shellExecuteFromDesktop(target, params, workdir)) return true;
+    qWarning() << "Desktop shell unavailable, launching with Vicinae's privileges"
+               << QString::fromStdWString(target);
+  }
+  return shellExecuteOpen(target, params.empty() ? nullptr : params.c_str(),
+                          workdir.empty() ? nullptr : workdir.c_str());
+}
+
+// Packaged executables cannot be spawned directly: they need IAssocHandler or activation
+bool isPackagedExecutable(const fs::path &exe) {
+  return std::ranges::any_of(
+      exe, [](const fs::path &part) { return _wcsicmp(part.c_str(), L"WindowsApps") == 0; });
+}
+
 QString fromHString(const winrt::hstring &s) {
   return QString::fromWCharArray(s.c_str(), static_cast<int>(s.size()));
 }
@@ -410,6 +505,11 @@ QString friendlyAppName(const std::wstring &assoc) {
 
 std::optional<fs::path> defaultHandlerExe(const std::wstring &assoc) {
   return assocQueryString(ASSOCSTR_EXECUTABLE, assoc);
+}
+
+bool isDefaultHandler(const std::wstring &assoc, const fs::path &exe) {
+  const auto handler = defaultHandlerExe(assoc);
+  return handler && _wcsicmp(handler->lexically_normal().c_str(), exe.lexically_normal().c_str()) == 0;
 }
 
 // A scheme is registered when HKCR\<scheme> carries a "URL Protocol" value, UWP handlers included.
@@ -881,11 +981,18 @@ void WindowsAppDatabase::installWatches() {
   if (!m_watchDirs.empty()) m_watcher.addPaths(QStringList(m_watchDirs.begin(), m_watchDirs.end()));
 }
 
+bool WindowsAppDatabase::dropsElevation() const { return m_launchAsStandardUser && processIsElevated(); }
+
+bool WindowsAppDatabase::launchesAsStandardUser(const WindowsApplication &app) const {
+  return !app.elevated() && dropsElevation() && !m_elevatedApps.contains(app.id());
+}
+
 bool WindowsAppDatabase::launch(const AbstractApplication &app, const std::vector<QString> &args) const {
   const auto *winApp = dynamic_cast<const WindowsApplication *>(&app);
   if (!winApp) return false;
 
   ScopedCom com;
+  const bool standardUser = launchesAsStandardUser(*winApp);
 
   return match(
       winApp->kind(),
@@ -895,7 +1002,7 @@ bool WindowsAppDatabase::launch(const AbstractApplication &app, const std::vecto
         bool ok = true;
         for (const auto &target : args) {
           qInfo() << "Shell-opening" << target;
-          ok = shellExecuteOpen(target.toStdWString()) && ok;
+          ok = shellOpen(standardUser, target.toStdWString()) && ok;
         }
         return ok;
       },
@@ -906,7 +1013,7 @@ bool WindowsAppDatabase::launch(const AbstractApplication &app, const std::vecto
         }
         if (args.empty()) {
           qInfo() << "Launching" << winApp->shellParsingName();
-          return shellExecuteOpen(winApp->shellParsingName().toStdWString());
+          return shellOpen(standardUser, winApp->shellParsingName().toStdWString());
         }
         std::vector<QString> files;
         std::vector<QString> uris;
@@ -923,18 +1030,28 @@ bool WindowsAppDatabase::launch(const AbstractApplication &app, const std::vecto
           qInfo() << "Launching elevated" << exeStr;
           return launchElevated(exe.exe.wstring(), joinArgs(args), {});
         }
-        if (!args.empty() && !exe.openerExtension.isEmpty() &&
+        const bool hasOpener = !args.empty() && !exe.openerExtension.isEmpty();
+        // IAssocHandler runs the handler from our own process: let Explorer resolve the association instead
+        if (hasOpener && standardUser && isDefaultHandler(exe.openerExtension.toStdWString(), exe.exe)) {
+          qInfo() << "Opening with the default handler" << exeStr << "args" << args;
+          bool ok = true;
+          for (const auto &target : args) {
+            ok = shellOpen(true, target.toStdWString()) && ok;
+          }
+          return ok;
+        }
+        if (hasOpener && (!standardUser || isPackagedExecutable(exe.exe)) &&
             invokeAssocHandler(exe.openerExtension.toStdWString(), exeStr, args)) {
           qInfo() << "Invoked assoc handler" << exeStr << "with" << args;
           return true;
         }
         const std::wstring params = joinArgs(args);
         qInfo() << "Launching" << exeStr << "args" << QString::fromStdWString(params);
-        return shellExecuteOpen(exe.exe.wstring(), params.empty() ? nullptr : params.c_str());
+        return shellOpen(standardUser, exe.exe.wstring(), params);
       },
       [&](const UrlShortcutApp &link) {
         qInfo() << "Launching" << toQString(link.shortcut);
-        return shellExecuteOpen(link.shortcut.wstring());
+        return shellOpen(standardUser, link.shortcut.wstring());
       },
       [&](const Win32ShortcutApp &shortcut) {
         // ShellExecute ignores lpParameters for .lnk targets
@@ -949,8 +1066,7 @@ bool WindowsAppDatabase::launch(const AbstractApplication &app, const std::vecto
           if (winApp->elevated()) {
             return launchElevated(shortcut.program.toStdWString(), combined, workdir);
           }
-          return shellExecuteOpen(shortcut.program.toStdWString(), combined.c_str(),
-                                  workdir.empty() ? nullptr : workdir.c_str());
+          return shellOpen(standardUser, shortcut.program.toStdWString(), combined, workdir);
         }
         if (winApp->elevated()) {
           qInfo() << "Launching elevated" << toQString(shortcut.shortcut);
@@ -958,7 +1074,7 @@ bool WindowsAppDatabase::launch(const AbstractApplication &app, const std::vecto
         }
         const std::wstring params = joinArgs(args);
         qInfo() << "Launching" << toQString(shortcut.shortcut) << "args" << QString::fromStdWString(params);
-        if (!shellExecuteOpen(shortcut.shortcut.wstring(), params.empty() ? nullptr : params.c_str())) {
+        if (!shellOpen(standardUser, shortcut.shortcut.wstring(), params)) {
           qWarning() << "Failed to launch" << winApp->displayName();
           return false;
         }
@@ -993,9 +1109,7 @@ bool WindowsAppDatabase::launchTerminalCommand(const std::vector<QString> &cmdli
   const std::wstring workdir = opts.workingDirectory ? opts.workingDirectory->toStdWString() : std::wstring();
 
   ScopedCom com;
-  const HINSTANCE ret = ShellExecuteW(nullptr, L"open", comspec.c_str(), params.c_str(),
-                                      workdir.empty() ? nullptr : workdir.c_str(), SW_SHOWNORMAL);
-  return reinterpret_cast<INT_PTR>(ret) > 32;
+  return shellOpen(dropsElevation(), comspec.wstring(), params, workdir);
 }
 
 // prefers the scanned app for the same executable, like the XDG provider
@@ -1102,6 +1216,13 @@ WindowsAppDatabase::AppPtr WindowsAppDatabase::findByClass(const QString &name) 
 }
 
 void WindowsAppDatabase::applyPreferences(const AppPreferences &preferences) {
+  m_launchAsStandardUser = preferences.launchAsStandardUser;
+  m_elevatedApps.clear();
+  m_elevatedApps.reserve(preferences.elevatedApps.size());
+  for (const auto &id : preferences.elevatedApps) {
+    m_elevatedApps.emplace(QString::fromStdString(id));
+  }
+
   std::vector<fs::path> extra;
 
   extra.reserve(preferences.paths.size());
@@ -1163,14 +1284,14 @@ bool WindowsAppDatabase::showInFileBrowser(const fs::path &path, bool select) co
   if (reveal) {
     if (auto handler = defaultDirectoryHandler(); !handler || isExplorer(handler->exe)) {
       const std::wstring params = L"/select,\"" + target.wstring() + L"\"";
-      return shellExecuteOpen(L"explorer.exe", params.c_str());
+      return shellOpen(dropsElevation(), L"explorer.exe", params);
     }
     // only Explorer understands /select: a replacement file manager gets the containing folder
     if (const fs::path parent = target.parent_path(); !parent.empty()) target = parent;
   }
 
   // the shell resolves the Directory association itself, so the user's file manager is honored
-  return shellExecuteOpen(target.wstring());
+  return shellOpen(dropsElevation(), target.wstring());
 }
 
 bool WindowsAppDatabase::openLocation(const AbstractApplication &app) const {
