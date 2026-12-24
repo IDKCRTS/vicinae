@@ -471,7 +471,7 @@ void AISettingsModel::rebuildTypes() {
     rows.emplace_back(AIProviderTypeRow{
         .key = qs(info.type),
         .label = qs(info.label),
-        .description = qs(info.description),
+        .description = AI::translatedDescription(info),
         .icon = QVariant::fromValue(ImageUrl(ImageURL::builtin(info.icon))),
         .category = categoryLabel(info.category),
         .allowMultiple = info.cardinality == AI::Cardinality::Multiple,
@@ -529,7 +529,7 @@ void AISettingsModel::rebuildPage() {
     page.m_valid = true;
     page.m_name = m_selectedProviderId;
     page.m_typeLabel = qs(info->label);
-    page.m_description = provider ? qs(provider->description()) : qs(info->description);
+    page.m_description = AI::translatedDescription(*info);
     page.m_icon = QVariant::fromValue(ImageUrl(ImageURL::builtin(info->icon)));
     page.m_statusText = provider ? statusText(*provider) : tr("Not connected");
     page.m_fields.setRows(fieldRows(id, *info, true));

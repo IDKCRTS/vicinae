@@ -238,6 +238,64 @@
     </message>
 </context>
 <context>
+    <name>AIProviderTypes</name>
+    <message>
+        <location filename="../src/services/ai/ai-provider-types.hpp" line="+308"/>
+        <source>Connect to a local or remote Ollama instance.</source>
+        <translation>ローカルまたはリモートのOllamaインスタンスに接続します。</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>OpenAI cloud API. Provides language and transcription models.</source>
+        <translation>OpenAIのクラウドAPIです。言語モデルと文字起こしモデルを利用できます。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Groq cloud API. Fast open-weight language models and Whisper transcription.</source>
+        <translation>GroqのクラウドAPIです。高速なオープンウェイトの言語モデルとWhisperによる文字起こしを利用できます。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>OpenRouter cloud API. One key for models from every major vendor.</source>
+        <translation>OpenRouterのクラウドAPIです。1つのキーで主要ベンダーすべてのモデルを利用できます。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Mistral AI cloud API. Provides transcription and language models.</source>
+        <translation>Mistral AIのクラウドAPIです。文字起こしモデルと言語モデルを利用できます。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Chat with Claude through your Claude Code sign-in. Requires the claude CLI.</source>
+        <translation>Claude Codeのサインインを使ってClaudeとチャットします。claude CLIが必要です。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Chat with OpenAI models through your Codex sign-in. Requires the codex CLI.</source>
+        <translation>Codexのサインインを使ってOpenAIのモデルとチャットします。codex CLIが必要です。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>A llama-server instance, local or remote. Lists the models it serves.</source>
+        <translation>ローカルまたはリモートのllama-serverインスタンスです。提供しているモデルを一覧表示します。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>AMD&apos;s local server for language and speech models. Lists the models you have downloaded.</source>
+        <translation>言語モデルと音声モデル向けのAMD製ローカルサーバーです。ダウンロード済みのモデルを一覧表示します。</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Local speech server built on ggml. Provides transcription models.</source>
+        <translation>ggmlベースのローカル音声サーバーです。文字起こしモデルを利用できます。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Any server exposing the OpenAI chat completions API, such as LM Studio, vLLM or llama.cpp.</source>
+        <translation>LM Studio、vLLM、llama.cppなど、OpenAIのChat Completions APIを提供する任意のサーバーです。</translation>
+    </message>
+</context>
+<context>
     <name>AIProviderView</name>
     <message>
         <location filename="../src/ui/qml/settings/AIProviderView.qml" line="+103"/>
@@ -539,6 +597,51 @@
         <location filename="../src/services/ai/ai-preferences.cpp" line="+39"/>
         <source>None</source>
         <translation>なし</translation>
+    </message>
+    <message>
+        <location filename="../src/services/ai/ai-preferences.hpp" line="+54"/>
+        <source>Providers</source>
+        <translation>プロバイダー</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Local and cloud AI providers. Their models power dictation and Quick AI.</source>
+        <translation>ローカルおよびクラウドのAIプロバイダーです。これらのモデルがディクテーションとQuick AIで使用されます。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Default model</source>
+        <translation>デフォルトモデル</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model new conversations start with in AI Chat and Quick AI, also used by extensions that don&apos;t ask for a specific one.</source>
+        <translation>AIチャットとQuick AIで新しい会話を始めるときに使用するモデルです。特定のモデルを指定していない拡張機能でも使用されます。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Custom instructions</source>
+        <translation>カスタム指示</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tell the AI how to respond in Quick AI and AI Chat: your language, tone, how long answers should be, or anything it should know about you.</source>
+        <translation>Quick AIとAIチャットでの応答方法をAIに伝えます。使用する言語、口調、回答の長さ、あなたについて知っておいてほしいことなどを指定できます。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Answer in French. Keep answers short unless I ask for details.</source>
+        <translation>フランス語で答えてください。詳細を求めない限り短めに答えてください。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Enable tools</source>
+        <translation>ツールを有効にする</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Allow AI models to use tools from enabled extensions.</source>
+        <translation>AIモデルが有効にした拡張機能のツールを使用できるようにします。</translation>
     </message>
 </context>
 <context>
@@ -1075,59 +1178,24 @@
 <context>
     <name>AudioCppFields</name>
     <message>
-        <location filename="../src/services/ai/ai-provider-types.hpp" line="+249"/>
-        <source>Keep models loaded</source>
-        <translation>モデルをメモリに保持</translation>
+        <location filename="../src/services/ai/ai-provider-types.hpp" line="-161"/>
+        <source>Name</source>
+        <translation>名前</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>How long a model stays in memory after its last use.</source>
-        <translation>最後に使用した後、モデルをどのくらいメモリに保持するかです。</translation>
+        <source>How this server is shown in model lists.</source>
+        <translation>このサーバーをモデル一覧に表示するときの名前です。</translation>
     </message>
     <message>
-        <location line="+5"/>
-        <source>Unload immediately</source>
-        <translation>すぐにアンロード</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>1 minute</source>
-        <translation>1分</translation>
+        <location line="+4"/>
+        <source>Server URL</source>
+        <translation>サーバーURL</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>5 minutes</source>
-        <translation>5分</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>15 minutes</source>
-        <translation>15分</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Until Vicinae quits</source>
-        <translation>Vicinaeが終了するまで</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Run models on</source>
-        <translation>モデルの実行デバイス</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Falls back to the CPU when no compatible GPU is available.</source>
-        <translation>互換性のあるGPUがない場合はCPUにフォールバックします。</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>GPU</source>
-        <translation>GPU</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>CPU</source>
-        <translation>CPU</translation>
+        <source>The address of your audio.cpp server.</source>
+        <translation>audio.cppサーバーのアドレスです。</translation>
     </message>
 </context>
 <context>
@@ -2176,14 +2244,14 @@
 <context>
     <name>ClaudeCodeFields</name>
     <message>
-        <location filename="../src/services/ai/ai-provider-types.hpp" line="-81"/>
+        <location filename="../src/services/ai/ai-provider-types.hpp" line="-65"/>
         <source>Executable</source>
         <translation>実行ファイル</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Path to the codex executable. Leave empty to find it automatically.</source>
-        <translation>codex実行ファイルのパスです。空欄にすると自動的に検出します。</translation>
+        <source>Path to the claude executable. Leave empty to find it automatically.</source>
+        <translation>claude実行ファイルのパスです。空欄にすると自動的に検出します。</translation>
     </message>
 </context>
 <context>
@@ -2612,24 +2680,14 @@
 <context>
     <name>CodexFields</name>
     <message>
-        <location filename="../src/services/ai/ai-provider-types.hpp" line="+9"/>
-        <source>Name</source>
-        <translation>名前</translation>
+        <location filename="../src/services/ai/ai-provider-types.hpp" line="+10"/>
+        <source>Executable</source>
+        <translation>実行ファイル</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>How this server is shown in model lists.</source>
-        <translation>このサーバーをモデル一覧に表示するときの名前です。</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Server URL</source>
-        <translation>サーバーURL</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>The address of your llama-server instance.</source>
-        <translation>llama-serverインスタンスのアドレスです。</translation>
+        <source>Path to the codex executable. Leave empty to find it automatically.</source>
+        <translation>codex実行ファイルのパスです。空欄にすると自動的に検出します。</translation>
     </message>
 </context>
 <context>
@@ -3265,6 +3323,84 @@ npm run dev
         <location line="+3"/>
         <source>Dictation history cleared</source>
         <translation>ディクテーション履歴を消去しました</translation>
+    </message>
+</context>
+<context>
+    <name>DictationPreferences</name>
+    <message>
+        <location filename="../src/builtins/dictation/dictation-preferences.hpp" line="+28"/>
+        <source>Transcription model</source>
+        <translation>文字起こしモデル</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Model used to turn your voice into text. You can configure cloud options, or Vicinae can download and run local transcription models for you.</source>
+        <translation>音声をテキストに変換するモデルです。クラウドのオプションを設定することも、Vicinaeがローカルの文字起こしモデルをダウンロードして実行することもできます。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>None</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Language</source>
+        <translation>言語</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Language you dictate in. Some models can auto-detect it, others need it set explicitly.</source>
+        <translation>ディクテーションで話す言語です。自動検出に対応しているモデルと、明示的に設定する必要があるモデルがあります。</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Auto-detect</source>
+        <translation>自動検出</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>All languages</source>
+        <translation>すべての言語</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Sound Effects</source>
+        <translation>効果音</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Whether to play a sound effect when starting or stopping dictation.</source>
+        <translation>ディクテーションの開始・停止時に効果音を再生するかどうかです。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Pause media</source>
+        <translation>メディアを一時停止</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pause media players when recording and resume them after. The audio output is muted instead when players cannot be controlled.</source>
+        <translation>録音中はメディアプレーヤーを一時停止し、終了後に再開します。制御できない場合は、代わりに音声出力をミュートします。</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Dictation Action</source>
+        <translation>ディクテーションアクション</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>What to do after dictation</source>
+        <translation>ディクテーションの終了後の動作です</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Paste to active window</source>
+        <translation>アクティブなウィンドウに貼り付け</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Copy to clipboard</source>
+        <translation>クリップボードにコピー</translation>
     </message>
 </context>
 <context>
@@ -4466,8 +4602,8 @@ Find the full stacktrace below. You can also directly copy it from the action me
     </message>
     <message>
         <location line="+1"/>
-        <source>Your OpenRouter API key. You can create one in your OpenRouter settings.</source>
-        <translation>OpenRouterのAPIキーです。OpenRouterの設定で作成できます。</translation>
+        <source>Your Groq API key. You can create one in the Groq console.</source>
+        <translation>GroqのAPIキーです。Groqコンソールで作成できます。</translation>
     </message>
 </context>
 <context>
@@ -4801,30 +4937,7 @@ Only continue if you trust the source of this request.</source>
 <context>
     <name>LemonadeFields</name>
     <message>
-        <location filename="../src/services/ai/ai-provider-types.hpp" line="+96"/>
-        <source>Name</source>
-        <translation>名前</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>How this server is shown in model lists.</source>
-        <translation>このサーバーをモデル一覧に表示するときの名前です。</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Server URL</source>
-        <translation>サーバーURL</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>The address of your audio.cpp server.</source>
-        <translation>audio.cppサーバーのアドレスです。</translation>
-    </message>
-</context>
-<context>
-    <name>LlamaCppFields</name>
-    <message>
-        <location line="-27"/>
+        <location filename="../src/services/ai/ai-provider-types.hpp" line="+92"/>
         <source>Name</source>
         <translation>名前</translation>
     </message>
@@ -4852,6 +4965,144 @@ Only continue if you trust the source of this request.</source>
         <location line="+1"/>
         <source>Only needed if the server was started with an API key.</source>
         <translation>サーバーがAPIキー付きで起動されている場合のみ必要です。</translation>
+    </message>
+</context>
+<context>
+    <name>LlamaCppFields</name>
+    <message>
+        <location line="-26"/>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>How this server is shown in model lists.</source>
+        <translation>このサーバーをモデル一覧に表示するときの名前です。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Server URL</source>
+        <translation>サーバーURL</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The address of your llama-server instance.</source>
+        <translation>llama-serverインスタンスのアドレスです。</translation>
+    </message>
+</context>
+<context>
+    <name>LocalFields</name>
+    <message>
+        <location line="+46"/>
+        <source>Keep models loaded</source>
+        <translation>モデルをメモリに保持</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>How long a model stays in memory after its last use.</source>
+        <translation>最後に使用した後、モデルをどのくらいメモリに保持するかです。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Unload immediately</source>
+        <translation>すぐにアンロード</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>1 minute</source>
+        <translation>1分</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>5 minutes</source>
+        <translation>5分</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>15 minutes</source>
+        <translation>15分</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Until Vicinae quits</source>
+        <translation>Vicinaeが終了するまで</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Run models on</source>
+        <translation>モデルの実行デバイス</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Falls back to the CPU when no compatible GPU is available.</source>
+        <translation>互換性のあるGPUがない場合はCPUにフォールバックします。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>GPU</source>
+        <translation>GPU</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>CPU</source>
+        <translation>CPU</translation>
+    </message>
+</context>
+<context>
+    <name>LocalModelCatalogue</name>
+    <message>
+        <location filename="../src/services/local-model-registry/local-model-catalogue.hpp" line="+55"/>
+        <source>Recommended. Near large-v3 accuracy in every language, several times faster. Needs a GPU for comfortable dictation.</source>
+        <translation>おすすめのモデルです。どの言語でもlarge-v3に近い精度で、数倍高速です。快適にディクテーションするにはGPUが必要です。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+15"/>
+        <location line="+15"/>
+        <location line="+15"/>
+        <source>About 100 languages</source>
+        <translation>約100言語</translation>
+    </message>
+    <message>
+        <location line="-31"/>
+        <source>Full precision turbo. Marginally better than the compact file at three times the size.</source>
+        <translation>turboのフル精度版です。compact版よりわずかに高精度ですが、サイズは3倍です。</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Best accuracy outside English. Slower than turbo, GPU strongly recommended.</source>
+        <translation>英語以外で最も高精度です。turboより遅いため、GPUを強く推奨します。</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Lightweight multilingual model. Usable on CPU-only machines with a good microphone.</source>
+        <translation>軽量な多言語モデルです。品質のよいマイクがあれば、CPUだけのPCでも使えます。</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Lightweight English-only model. Slightly more accurate than the multilingual small model for English.</source>
+        <translation>軽量な英語専用モデルです。英語では多言語版のsmallモデルよりわずかに高精度です。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>English</source>
+        <translation>英語</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Very fast, comfortable on CPU. English and 24 other European languages, detected automatically.</source>
+        <translation>非常に高速で、CPUでも快適に動作します。英語とその他24のヨーロッパ言語に対応し、言語は自動で検出されます。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+15"/>
+        <source>English and 24 European languages</source>
+        <translation>英語と24のヨーロッパ言語</translation>
+    </message>
+    <message>
+        <location line="-1"/>
+        <source>Full precision Parakeet. Same languages, twice the size of the compact file.</source>
+        <translation>Parakeetのフル精度版です。対応言語は同じで、サイズはcompact版の2倍です。</translation>
     </message>
 </context>
 <context>
@@ -5447,34 +5698,14 @@ Only continue if you trust the source of this request.</source>
 <context>
     <name>MistralFields</name>
     <message>
-        <location filename="../src/services/ai/ai-provider-types.hpp" line="-67"/>
-        <source>Name</source>
-        <translation>名前</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>How this server is shown in model lists.</source>
-        <translation>このサーバーをモデル一覧に表示するときの名前です。</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Server URL</source>
-        <translation>サーバーURL</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Base URL of the OpenAI-compatible API, including the version prefix if the server has one.</source>
-        <translation>OpenAI互換APIのベースURLです。サーバーにバージョン接頭辞がある場合はそれも含めます。</translation>
-    </message>
-    <message>
-        <location line="+4"/>
+        <location filename="../src/services/ai/ai-provider-types.hpp" line="-130"/>
         <source>API Key</source>
         <translation>APIキー</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Leave empty if the server does not require one.</source>
-        <translation>サーバーがAPIキーを必要としない場合は空欄にしてください。</translation>
+        <source>Your Mistral AI API key. You can find it in your Mistral dashboard.</source>
+        <translation>Mistral AIのAPIキーです。Mistralのダッシュボードで確認できます。</translation>
     </message>
 </context>
 <context>
@@ -5779,14 +6010,24 @@ Back to command in an instant...</source>
 <context>
     <name>OllamaFields</name>
     <message>
-        <location filename="../src/services/ai/ai-provider-types.hpp" line="-52"/>
-        <source>API Key</source>
-        <translation>APIキー</translation>
+        <location filename="../src/services/ai/ai-provider-types.hpp" line="-49"/>
+        <source>Name</source>
+        <translation>名前</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Your OpenAI API key. You can create one in the OpenAI platform dashboard.</source>
-        <translation>OpenAIのAPIキーです。OpenAIプラットフォームのダッシュボードで作成できます。</translation>
+        <source>How this instance is shown in model lists.</source>
+        <translation>このインスタンスをモデル一覧に表示するときの名前です。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Server URL</source>
+        <translation>サーバーURL</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The address of your Ollama instance.</source>
+        <translation>Ollamaインスタンスのアドレスです。</translation>
     </message>
 </context>
 <context>
@@ -5956,27 +6197,47 @@ Back to command in an instant...</source>
 <context>
     <name>OpenAICompatibleFields</name>
     <message>
-        <location filename="../src/services/ai/ai-provider-types.hpp" line="+61"/>
-        <source>Executable</source>
-        <translation>実行ファイル</translation>
+        <location filename="../src/services/ai/ai-provider-types.hpp" line="+53"/>
+        <source>Name</source>
+        <translation>名前</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Path to the claude executable. Leave empty to find it automatically.</source>
-        <translation>claude実行ファイルのパスです。空欄にすると自動的に検出します。</translation>
+        <source>How this server is shown in model lists.</source>
+        <translation>このサーバーをモデル一覧に表示するときの名前です。</translation>
     </message>
-</context>
-<context>
-    <name>OpenAIFields</name>
     <message>
-        <location line="-53"/>
+        <location line="+4"/>
+        <source>Server URL</source>
+        <translation>サーバーURL</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Base URL of the OpenAI-compatible API, including the version prefix if the server has one.</source>
+        <translation>OpenAI互換APIのベースURLです。サーバーにバージョン接頭辞がある場合はそれも含めます。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>API Key</source>
         <translation>APIキー</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Your Groq API key. You can create one in the Groq console.</source>
-        <translation>GroqのAPIキーです。Groqコンソールで作成できます。</translation>
+        <source>Leave empty if the server does not require one.</source>
+        <translation>サーバーがAPIキーを必要としない場合は空欄にしてください。</translation>
+    </message>
+</context>
+<context>
+    <name>OpenAIFields</name>
+    <message>
+        <location line="-56"/>
+        <source>API Key</source>
+        <translation>APIキー</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your OpenAI API key. You can create one in the OpenAI platform dashboard.</source>
+        <translation>OpenAIのAPIキーです。OpenAIプラットフォームのダッシュボードで作成できます。</translation>
     </message>
 </context>
 <context>
@@ -6169,14 +6430,14 @@ Back to command in an instant...</source>
 <context>
     <name>OpenRouterFields</name>
     <message>
-        <location filename="../src/services/ai/ai-provider-types.hpp" line="+19"/>
+        <location filename="../src/services/ai/ai-provider-types.hpp" line="+21"/>
         <source>API Key</source>
         <translation>APIキー</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Your Mistral AI API key. You can find it in your Mistral dashboard.</source>
-        <translation>Mistral AIのAPIキーです。Mistralのダッシュボードで確認できます。</translation>
+        <source>Your OpenRouter API key. You can create one in your OpenRouter settings.</source>
+        <translation>OpenRouterのAPIキーです。OpenRouterの設定で作成できます。</translation>
     </message>
 </context>
 <context>
@@ -6463,149 +6724,6 @@ Back to command in an instant...</source>
         <location line="+4"/>
         <source>Failed to power off</source>
         <translation>電源を切れませんでした</translation>
-    </message>
-</context>
-<context>
-    <name>PreferenceSchema</name>
-    <message>
-        <location filename="../src/builtins/dictation/dictation-preferences.hpp" line="+26"/>
-        <source>Transcription model</source>
-        <translation>文字起こしモデル</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Model used to turn your voice into text. You can configure cloud options, or Vicinae can download and run local transcription models for you.</source>
-        <translation>音声をテキストに変換するモデルです。クラウドのオプションを設定することも、Vicinaeがローカルの文字起こしモデルをダウンロードして実行することもできます。</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>None</source>
-        <translation>なし</translation>
-    </message>
-    <message>
-        <location line="+8"/>
-        <source>Language</source>
-        <translation>言語</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Language you dictate in. Some models can auto-detect it, others need it set explicitly.</source>
-        <translation>ディクテーションで話す言語です。自動検出に対応しているモデルと、明示的に設定する必要があるモデルがあります。</translation>
-    </message>
-    <message>
-        <location line="+12"/>
-        <source>Auto-detect</source>
-        <translation>自動検出</translation>
-    </message>
-    <message>
-        <location line="+11"/>
-        <source>All languages</source>
-        <translation>すべての言語</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Sound Effects</source>
-        <translation>効果音</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Whether to play a sound effect when starting or stopping dictation.</source>
-        <translation>ディクテーションの開始・停止時に効果音を再生するかどうかです。</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Pause media</source>
-        <translation>メディアを一時停止</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Pause media players when recording and resume them after. The audio output is muted instead when players cannot be controlled.</source>
-        <translation>録音中はメディアプレーヤーを一時停止し、終了後に再開します。制御できない場合は、代わりに音声出力をミュートします。</translation>
-    </message>
-    <message>
-        <location line="+9"/>
-        <source>Dictation Action</source>
-        <translation>ディクテーションアクション</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>What to do after dictation</source>
-        <translation>ディクテーションの終了後の動作です</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Paste to active window</source>
-        <translation>アクティブなウィンドウに貼り付け</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Copy to clipboard</source>
-        <translation>クリップボードにコピー</translation>
-    </message>
-    <message>
-        <location filename="../src/services/ai/ai-preferences.hpp" line="+52"/>
-        <source>Providers</source>
-        <translation>プロバイダー</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Local and cloud AI providers. Their models power dictation and Quick AI.</source>
-        <translation>ローカルおよびクラウドのAIプロバイダーです。これらのモデルがディクテーションとQuick AIで使用されます。</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Default model</source>
-        <translation>デフォルトモデル</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>The model new conversations start with in AI Chat and Quick AI, also used by extensions that don&apos;t ask for a specific one.</source>
-        <translation>AIチャットとQuick AIで新しい会話を始めるときに使用するモデルです。特定のモデルを指定していない拡張機能でも使用されます。</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Custom instructions</source>
-        <translation>カスタム指示</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Tell the AI how to respond in Quick AI and AI Chat: your language, tone, how long answers should be, or anything it should know about you.</source>
-        <translation>Quick AIとAIチャットでの応答方法をAIに伝えます。使用する言語、口調、回答の長さ、あなたについて知っておいてほしいことなどを指定できます。</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Answer in French. Keep answers short unless I ask for details.</source>
-        <translation>フランス語で答えてください。詳細を求めない限り短めに答えてください。</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Enable tools</source>
-        <translation>ツールを有効にする</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Allow AI models to use tools from enabled extensions.</source>
-        <translation>AIモデルが有効にした拡張機能のツールを使用できるようにします。</translation>
-    </message>
-    <message>
-        <location filename="../src/services/ai/ai-provider-types.hpp" line="-45"/>
-        <source>Name</source>
-        <translation>名前</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>How this instance is shown in model lists.</source>
-        <translation>このインスタンスをモデル一覧に表示するときの名前です。</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Server URL</source>
-        <translation>サーバーURL</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>The address of your Ollama instance.</source>
-        <translation>Ollamaインスタンスのアドレスです。</translation>
     </message>
 </context>
 <context>
@@ -8720,6 +8838,509 @@ Vicinae独自の[Extension Store](vicinae://launch/core/store)もあります。
         <location line="+4"/>
         <source>Failed to soft reboot</source>
         <translation>ソフト再起動できませんでした</translation>
+    </message>
+</context>
+<context>
+    <name>SpeechLanguageCatalogue</name>
+    <message>
+        <location filename="../src/services/ai/speech-language-catalogue.hpp" line="+27"/>
+        <source>English</source>
+        <translation>英語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Chinese</source>
+        <translation>中国語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>German</source>
+        <translation>ドイツ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Spanish</source>
+        <translation>スペイン語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Russian</source>
+        <translation>ロシア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Korean</source>
+        <translation>韓国語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>French</source>
+        <translation>フランス語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Japanese</source>
+        <translation>日本語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Portuguese</source>
+        <translation>ポルトガル語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Turkish</source>
+        <translation>トルコ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Polish</source>
+        <translation>ポーランド語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Catalan</source>
+        <translation>カタロニア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Dutch</source>
+        <translation>オランダ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Arabic</source>
+        <translation>アラビア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Swedish</source>
+        <translation>スウェーデン語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Italian</source>
+        <translation>イタリア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Indonesian</source>
+        <translation>インドネシア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hindi</source>
+        <translation>ヒンディー語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Finnish</source>
+        <translation>フィンランド語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Vietnamese</source>
+        <translation>ベトナム語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hebrew</source>
+        <translation>ヘブライ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ukrainian</source>
+        <translation>ウクライナ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Greek</source>
+        <translation>ギリシャ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Malay</source>
+        <translation>マレー語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Czech</source>
+        <translation>チェコ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Romanian</source>
+        <translation>ルーマニア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Danish</source>
+        <translation>デンマーク語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hungarian</source>
+        <translation>ハンガリー語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tamil</source>
+        <translation>タミル語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Norwegian</source>
+        <translation>ノルウェー語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Thai</source>
+        <translation>タイ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Urdu</source>
+        <translation>ウルドゥー語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Croatian</source>
+        <translation>クロアチア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bulgarian</source>
+        <translation>ブルガリア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lithuanian</source>
+        <translation>リトアニア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Latin</source>
+        <translation>ラテン語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Maori</source>
+        <translation>マオリ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Malayalam</source>
+        <translation>マラヤーラム語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Welsh</source>
+        <translation>ウェールズ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Slovak</source>
+        <translation>スロバキア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Telugu</source>
+        <translation>テルグ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Persian</source>
+        <translation>ペルシア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Latvian</source>
+        <translation>ラトビア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bengali</source>
+        <translation>ベンガル語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Serbian</source>
+        <translation>セルビア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Azerbaijani</source>
+        <translation>アゼルバイジャン語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Slovenian</source>
+        <translation>スロベニア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Kannada</source>
+        <translation>カンナダ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Estonian</source>
+        <translation>エストニア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Macedonian</source>
+        <translation>マケドニア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Breton</source>
+        <translation>ブルトン語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Basque</source>
+        <translation>バスク語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Icelandic</source>
+        <translation>アイスランド語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Armenian</source>
+        <translation>アルメニア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Nepali</source>
+        <translation>ネパール語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mongolian</source>
+        <translation>モンゴル語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bosnian</source>
+        <translation>ボスニア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Kazakh</source>
+        <translation>カザフ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Albanian</source>
+        <translation>アルバニア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Swahili</source>
+        <translation>スワヒリ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Galician</source>
+        <translation>ガリシア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Marathi</source>
+        <translation>マラーティー語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Punjabi</source>
+        <translation>パンジャブ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sinhala</source>
+        <translation>シンハラ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Khmer</source>
+        <translation>クメール語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Shona</source>
+        <translation>ショナ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Yoruba</source>
+        <translation>ヨルバ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Somali</source>
+        <translation>ソマリ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Afrikaans</source>
+        <translation>アフリカーンス語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Occitan</source>
+        <translation>オック語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Georgian</source>
+        <translation>ジョージア語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Belarusian</source>
+        <translation>ベラルーシ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tajik</source>
+        <translation>タジク語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sindhi</source>
+        <translation>シンド語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Gujarati</source>
+        <translation>グジャラート語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Amharic</source>
+        <translation>アムハラ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Yiddish</source>
+        <translation>イディッシュ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lao</source>
+        <translation>ラオ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Uzbek</source>
+        <translation>ウズベク語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Faroese</source>
+        <translation>フェロー語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Haitian Creole</source>
+        <translation>ハイチ・クレオール語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pashto</source>
+        <translation>パシュトゥー語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Turkmen</source>
+        <translation>トルクメン語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Norwegian Nynorsk</source>
+        <translation>ノルウェー語（ニーノシュク）</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Maltese</source>
+        <translation>マルタ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sanskrit</source>
+        <translation>サンスクリット語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Luxembourgish</source>
+        <translation>ルクセンブルク語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Burmese</source>
+        <translation>ミャンマー語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tibetan</source>
+        <translation>チベット語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tagalog</source>
+        <translation>タガログ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Malagasy</source>
+        <translation>マダガスカル語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Assamese</source>
+        <translation>アッサム語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tatar</source>
+        <translation>タタール語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hawaiian</source>
+        <translation>ハワイ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lingala</source>
+        <translation>リンガラ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hausa</source>
+        <translation>ハウサ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bashkir</source>
+        <translation>バシキール語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Javanese</source>
+        <translation>ジャワ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sundanese</source>
+        <translation>スンダ語</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cantonese</source>
+        <translation>広東語</translation>
     </message>
 </context>
 <context>

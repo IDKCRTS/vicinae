@@ -48,6 +48,8 @@ struct AiPreferences {
 };
 
 template <> struct PreferenceSchema<AiPreferences> {
+  Q_DECLARE_TR_FUNCTIONS(AiPreferences)
+public:
   PreferenceMeta providers{
       .title = tr("Providers"),
       .description = tr("Local and cloud AI providers. Their models power dictation and Quick AI."),
@@ -73,5 +75,4 @@ template <> struct PreferenceSchema<AiPreferences> {
       .title = tr("Enable tools"),
       .description = tr("Allow AI models to use tools from enabled extensions."),
   };
-  Q_DECLARE_TR_FUNCTIONS(AiPreferences)
 };

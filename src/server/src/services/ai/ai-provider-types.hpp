@@ -100,6 +100,8 @@ template <> struct glz::meta<AI::Device> {
 };
 
 template <> struct PreferenceSchema<AI::OllamaFields> {
+  Q_DECLARE_TR_FUNCTIONS(OllamaFields)
+public:
   PreferenceMeta name{
       .title = tr("Name"),
       .description = tr("How this instance is shown in model lists."),
@@ -110,50 +112,55 @@ template <> struct PreferenceSchema<AI::OllamaFields> {
       .description = tr("The address of your Ollama instance."),
       .placeholder = "http://localhost:11434",
   };
-  Q_DECLARE_TR_FUNCTIONS(OllamaFields)
 };
 
 template <> struct PreferenceSchema<AI::OpenAIFields> {
+  Q_DECLARE_TR_FUNCTIONS(OpenAIFields)
+public:
   PreferenceMeta apiKey{
       .title = tr("API Key"),
       .description = tr("Your OpenAI API key. You can create one in the OpenAI platform dashboard."),
       .placeholder = "sk-...",
       .kind = PreferenceMeta::Kind::Password,
   };
-  Q_DECLARE_TR_FUNCTIONS(OpenAIFields)
 };
 
 template <> struct PreferenceSchema<AI::GroqFields> {
+  Q_DECLARE_TR_FUNCTIONS(GroqFields)
+public:
   PreferenceMeta apiKey{
       .title = tr("API Key"),
       .description = tr("Your Groq API key. You can create one in the Groq console."),
       .placeholder = "gsk_...",
       .kind = PreferenceMeta::Kind::Password,
   };
-  Q_DECLARE_TR_FUNCTIONS(GroqFields)
 };
 
 template <> struct PreferenceSchema<AI::OpenRouterFields> {
+  Q_DECLARE_TR_FUNCTIONS(OpenRouterFields)
+public:
   PreferenceMeta apiKey{
       .title = tr("API Key"),
       .description = tr("Your OpenRouter API key. You can create one in your OpenRouter settings."),
       .placeholder = "sk-or-...",
       .kind = PreferenceMeta::Kind::Password,
   };
-  Q_DECLARE_TR_FUNCTIONS(OpenRouterFields)
 };
 
 template <> struct PreferenceSchema<AI::MistralFields> {
+  Q_DECLARE_TR_FUNCTIONS(MistralFields)
+public:
   PreferenceMeta apiKey{
       .title = tr("API Key"),
       .description = tr("Your Mistral AI API key. You can find it in your Mistral dashboard."),
       .placeholder = "sk-...",
       .kind = PreferenceMeta::Kind::Password,
   };
-  Q_DECLARE_TR_FUNCTIONS(MistralFields)
 };
 
 template <> struct PreferenceSchema<AI::OpenAICompatibleFields> {
+  Q_DECLARE_TR_FUNCTIONS(OpenAICompatibleFields)
+public:
   PreferenceMeta name{
       .title = tr("Name"),
       .description = tr("How this server is shown in model lists."),
@@ -172,30 +179,33 @@ template <> struct PreferenceSchema<AI::OpenAICompatibleFields> {
       .kind = PreferenceMeta::Kind::Password,
       .required = false,
   };
-  Q_DECLARE_TR_FUNCTIONS(OpenAICompatibleFields)
 };
 
 template <> struct PreferenceSchema<AI::ClaudeCodeFields> {
+  Q_DECLARE_TR_FUNCTIONS(ClaudeCodeFields)
+public:
   PreferenceMeta executable{
       .title = tr("Executable"),
       .description = tr("Path to the claude executable. Leave empty to find it automatically."),
       .placeholder = "claude",
       .required = false,
   };
-  Q_DECLARE_TR_FUNCTIONS(ClaudeCodeFields)
 };
 
 template <> struct PreferenceSchema<AI::CodexFields> {
+  Q_DECLARE_TR_FUNCTIONS(CodexFields)
+public:
   PreferenceMeta executable{
       .title = tr("Executable"),
       .description = tr("Path to the codex executable. Leave empty to find it automatically."),
       .placeholder = "codex",
       .required = false,
   };
-  Q_DECLARE_TR_FUNCTIONS(CodexFields)
 };
 
 template <> struct PreferenceSchema<AI::LlamaCppFields> {
+  Q_DECLARE_TR_FUNCTIONS(LlamaCppFields)
+public:
   PreferenceMeta name{
       .title = tr("Name"),
       .description = tr("How this server is shown in model lists."),
@@ -206,10 +216,11 @@ template <> struct PreferenceSchema<AI::LlamaCppFields> {
       .description = tr("The address of your llama-server instance."),
       .placeholder = "http://localhost:8080",
   };
-  Q_DECLARE_TR_FUNCTIONS(LlamaCppFields)
 };
 
 template <> struct PreferenceSchema<AI::LemonadeFields> {
+  Q_DECLARE_TR_FUNCTIONS(LemonadeFields)
+public:
   PreferenceMeta name{
       .title = tr("Name"),
       .description = tr("How this server is shown in model lists."),
@@ -227,10 +238,11 @@ template <> struct PreferenceSchema<AI::LemonadeFields> {
       .kind = PreferenceMeta::Kind::Password,
       .required = false,
   };
-  Q_DECLARE_TR_FUNCTIONS(LemonadeFields)
 };
 
 template <> struct PreferenceSchema<AI::AudioCppFields> {
+  Q_DECLARE_TR_FUNCTIONS(AudioCppFields)
+public:
   PreferenceMeta name{
       .title = tr("Name"),
       .description = tr("How this server is shown in model lists."),
@@ -241,10 +253,11 @@ template <> struct PreferenceSchema<AI::AudioCppFields> {
       .description = tr("The address of your audio.cpp server."),
       .placeholder = "http://localhost:8080",
   };
-  Q_DECLARE_TR_FUNCTIONS(AudioCppFields)
 };
 
 template <> struct PreferenceSchema<AI::LocalFields> {
+  Q_DECLARE_TR_FUNCTIONS(LocalFields)
+public:
   PreferenceMeta keepLoaded{
       .title = tr("Keep models loaded"),
       .description = tr("How long a model stays in memory after its last use."),
@@ -272,10 +285,11 @@ template <> struct PreferenceSchema<AI::LocalFields> {
             };
           },
   };
-  Q_DECLARE_TR_FUNCTIONS(LocalFields)
 };
 
 namespace AI {
+
+constexpr auto PROVIDER_TYPES_TR_CONTEXT = "AIProviderTypes";
 
 inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
     {
@@ -291,7 +305,7 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "ollama",
         .label = "Ollama",
         .icon = BuiltinIcon::Ollama,
-        .description = "Connect to a local or remote Ollama instance.",
+        .description = QT_TRANSLATE_NOOP("AIProviderTypes", "Connect to a local or remote Ollama instance."),
         .cardinality = Cardinality::Multiple,
         .category = Category::SelfHosted,
         .fields = +[] { return describePreferences<OllamaFields>(); },
@@ -300,7 +314,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "openai",
         .label = "OpenAI",
         .icon = BuiltinIcon::Openai,
-        .description = "OpenAI cloud API. Provides language and transcription models.",
+        .description = QT_TRANSLATE_NOOP("AIProviderTypes",
+                                         "OpenAI cloud API. Provides language and transcription models."),
         .cardinality = Cardinality::Single,
         .category = Category::Cloud,
         .fields = +[] { return describePreferences<OpenAIFields>(); },
@@ -309,7 +324,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "groq",
         .label = "Groq",
         .icon = BuiltinIcon::Groq,
-        .description = "Groq cloud API. Fast open-weight language models and Whisper transcription.",
+        .description = QT_TRANSLATE_NOOP(
+            "AIProviderTypes", "Groq cloud API. Fast open-weight language models and Whisper transcription."),
         .cardinality = Cardinality::Single,
         .category = Category::Cloud,
         .fields = +[] { return describePreferences<GroqFields>(); },
@@ -318,7 +334,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "openrouter",
         .label = "OpenRouter",
         .icon = BuiltinIcon::Openrouter,
-        .description = "OpenRouter cloud API. One key for models from every major vendor.",
+        .description = QT_TRANSLATE_NOOP("AIProviderTypes",
+                                         "OpenRouter cloud API. One key for models from every major vendor."),
         .cardinality = Cardinality::Single,
         .category = Category::Cloud,
         .fields = +[] { return describePreferences<OpenRouterFields>(); },
@@ -327,7 +344,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "mistral",
         .label = "Mistral",
         .icon = BuiltinIcon::Mistral,
-        .description = "Mistral AI cloud API. Provides transcription and language models.",
+        .description = QT_TRANSLATE_NOOP("AIProviderTypes",
+                                         "Mistral AI cloud API. Provides transcription and language models."),
         .cardinality = Cardinality::Single,
         .category = Category::Cloud,
         .fields = +[] { return describePreferences<MistralFields>(); },
@@ -336,7 +354,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "claude-code",
         .label = "Claude Code",
         .icon = BuiltinIcon::ClaudeCode,
-        .description = "Chat with Claude through your Claude Code sign-in. Requires the claude CLI.",
+        .description = QT_TRANSLATE_NOOP(
+            "AIProviderTypes", "Chat with Claude through your Claude Code sign-in. Requires the claude CLI."),
         .cardinality = Cardinality::Single,
         .category = Category::Cli,
         .fields = +[] { return describePreferences<ClaudeCodeFields>(); },
@@ -345,7 +364,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "codex",
         .label = "Codex",
         .icon = BuiltinIcon::Codex,
-        .description = "Chat with OpenAI models through your Codex sign-in. Requires the codex CLI.",
+        .description = QT_TRANSLATE_NOOP(
+            "AIProviderTypes", "Chat with OpenAI models through your Codex sign-in. Requires the codex CLI."),
         .cardinality = Cardinality::Single,
         .category = Category::Cli,
         .fields = +[] { return describePreferences<CodexFields>(); },
@@ -354,7 +374,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "llama-cpp",
         .label = "llama.cpp",
         .icon = BuiltinIcon::LlamaCpp,
-        .description = "A llama-server instance, local or remote. Lists the models it serves.",
+        .description = QT_TRANSLATE_NOOP(
+            "AIProviderTypes", "A llama-server instance, local or remote. Lists the models it serves."),
         .cardinality = Cardinality::Multiple,
         .category = Category::SelfHosted,
         .fields = +[] { return describePreferences<LlamaCppFields>(); },
@@ -363,8 +384,9 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "lemonade",
         .label = "Lemonade",
         .icon = BuiltinIcon::Lemonade,
-        .description =
-            "AMD's local server for language and speech models. Lists the models you have downloaded.",
+        .description = QT_TRANSLATE_NOOP(
+            "AIProviderTypes",
+            "AMD's local server for language and speech models. Lists the models you have downloaded."),
         .cardinality = Cardinality::Multiple,
         .category = Category::SelfHosted,
         .fields = +[] { return describePreferences<LemonadeFields>(); },
@@ -373,7 +395,8 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "audio-cpp",
         .label = "audio.cpp",
         .icon = BuiltinIcon::Waveform,
-        .description = "Local speech server built on ggml. Provides transcription models.",
+        .description = QT_TRANSLATE_NOOP("AIProviderTypes",
+                                         "Local speech server built on ggml. Provides transcription models."),
         .cardinality = Cardinality::Multiple,
         .category = Category::SelfHosted,
         .fields = +[] { return describePreferences<AudioCppFields>(); },
@@ -382,8 +405,9 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
         .type = "openai-compatible",
         .label = "OpenAI-compatible",
         .icon = BuiltinIcon::Network,
-        .description =
-            "Any server exposing the OpenAI chat completions API, such as LM Studio, vLLM or llama.cpp.",
+        .description = QT_TRANSLATE_NOOP(
+            "AIProviderTypes",
+            "Any server exposing the OpenAI chat completions API, such as LM Studio, vLLM or llama.cpp."),
         .cardinality = Cardinality::Multiple,
         .category = Category::SelfHosted,
         .fields = +[] { return describePreferences<OpenAICompatibleFields>(); },
@@ -395,6 +419,10 @@ inline const ProviderTypeInfo *findProviderType(std::string_view type) {
     if (info.type == type) return &info;
   }
   return nullptr;
+}
+
+inline QString translatedDescription(const ProviderTypeInfo &info) {
+  return QCoreApplication::translate(PROVIDER_TYPES_TR_CONTEXT, info.description.data());
 }
 
 } // namespace AI
