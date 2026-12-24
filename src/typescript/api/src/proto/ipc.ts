@@ -93,6 +93,7 @@ export type PingResponse = {
 
 export type DeeplinkRequest = {
 	url: string;
+	untrusted?: boolean;
 }
 
 export type DeeplinkResponse = {

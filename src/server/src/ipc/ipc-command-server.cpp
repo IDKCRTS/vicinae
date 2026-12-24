@@ -290,7 +290,7 @@ ipc_gen::Result<ipc_gen::DeeplinkResponse>::Future IpcService::deeplink(ipc_gen:
 
   if (!url.isValid()) return ipc_gen::Result<ipc_gen::DeeplinkResponse>::fail("Not a valid URL");
 
-  const auto res = handler.handleUrl(url);
+  const auto res = handler.handleUrl(url, req.untrusted.value_or(false));
   if (!res) return ipc_gen::Result<ipc_gen::DeeplinkResponse>::fail(res.error());
 
   return ipc_gen::Result<ipc_gen::DeeplinkResponse>::ok({});

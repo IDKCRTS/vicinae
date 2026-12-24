@@ -9,7 +9,8 @@
 class IpcCommandHandler {
   Q_DECLARE_TR_FUNCTIONS(IpcCommandHandler)
 public:
-  std::expected<void, std::string> handleUrl(const QUrl &url);
+  // untrusted: the URL came through the OS URL scheme handler (e.g. a web page)
+  std::expected<void, std::string> handleUrl(const QUrl &url, bool untrusted);
   IpcCommandHandler(ApplicationContext &ctx);
 
 private:

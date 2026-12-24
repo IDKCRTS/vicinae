@@ -8,6 +8,8 @@ struct PingResponse {
 
 struct DeeplinkRequest {
   url: string;
+  // set by the OS URL scheme handler: the link may come from a web page
+  untrusted?: bool;
 };
 
 struct DeeplinkResponse {
