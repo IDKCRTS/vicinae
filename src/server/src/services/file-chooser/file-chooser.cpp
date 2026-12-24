@@ -5,6 +5,8 @@
 #include <cstdlib>
 #elif defined(Q_OS_MACOS)
 #include "macos/mac-file-chooser.hpp"
+#elif defined(Q_OS_WIN)
+#include "windows/windows-file-chooser.hpp"
 #endif
 
 AbstractFileChooser *createPlatformFileChooser([[maybe_unused]] QObject *parent) {
@@ -13,6 +15,8 @@ AbstractFileChooser *createPlatformFileChooser([[maybe_unused]] QObject *parent)
   return new XdpFileChooser(parent);
 #elif defined(Q_OS_MACOS)
   return new MacFileChooser(parent);
+#elif defined(Q_OS_WIN)
+  return new WindowsFileChooser(parent);
 #else
   return nullptr;
 #endif
