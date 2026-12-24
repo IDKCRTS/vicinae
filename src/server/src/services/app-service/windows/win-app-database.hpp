@@ -78,6 +78,9 @@ private:
 
   AppPtr makeShellOpenApp(const QString &target) const;
 
+  bool dropsElevation() const;
+  bool launchesAsStandardUser(const WindowsApplication &app) const;
+
   std::vector<std::shared_ptr<WindowsApplication>> m_apps;
   std::unordered_map<QString, std::shared_ptr<WindowsApplication>> m_appsById;
   // lowercased exe target paths and AUMIDs, for findByClass
@@ -87,6 +90,8 @@ private:
   std::atomic<bool> m_uwpDirty = true; // set from WinRT event threads
   std::unordered_set<QString> m_watchDirs;
   std::vector<std::filesystem::path> m_extraSearchPaths;
+  bool m_launchAsStandardUser = true;
+  std::unordered_set<QString> m_elevatedApps;
   QFileSystemWatcher m_watcher;
   QTimer m_rescanTimer;
 };

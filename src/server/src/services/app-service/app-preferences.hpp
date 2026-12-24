@@ -23,6 +23,8 @@ struct AppPreferences {
 #elif defined(Q_OS_WIN)
   AppDefaultAction defaultAction = AppDefaultAction::Focus;
   std::vector<std::string> paths;
+  bool launchAsStandardUser = true;
+  std::vector<std::string> elevatedApps;
 #else
   std::vector<std::string> paths;
 #endif
@@ -64,6 +66,17 @@ public:
       .title = tr("Application directories"),
       .description = tr("Directories applications are sourced from."),
       .kind = PreferenceMeta::Kind::Directories,
+  };
+  PreferenceMeta launchAsStandardUser{
+      .title = tr("Launch apps without administrator privileges"),
+      .description = tr("When Vicinae runs as administrator, launch apps with standard privileges so that "
+                        "they accept drag and drop from File Explorer."),
+  };
+  PreferenceMeta elevatedApps{
+      .title = tr("Apps that keep administrator privileges"),
+      .description = tr("When Vicinae runs as administrator, these apps are launched as administrator too."),
+      .kind = PreferenceMeta::Kind::Apps,
+      .required = false,
   };
 #else
   PreferenceMeta paths{
