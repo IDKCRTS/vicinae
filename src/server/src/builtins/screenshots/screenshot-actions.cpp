@@ -8,6 +8,7 @@
 #include "services/screenshots/screenshot-service.hpp"
 #include "services/toast/toast-service.hpp"
 #include "ui/action-panel/action-panel-state.hpp"
+#include "utils/utils.hpp"
 
 namespace {
 
@@ -28,7 +29,7 @@ void ScreenshotActions::transfer(const Screenshot &item, bool paste, const Appli
     toast->failure(tr("Cannot paste"), tr("Allow Accessibility access to paste into other apps."));
     return;
   }
-  if (!QFile::exists(QString::fromStdString(item.path.string()))) {
+  if (!QFile::exists(pathToQString(item.path))) {
     toast->failure(recording ? tr("Could not read recording") : tr("Could not read screenshot"),
                    tr("The file may have been moved or deleted."));
     ctx->services->screenshots()->refresh();
@@ -104,7 +105,7 @@ std::unique_ptr<ActionPanelState> ScreenshotActions::panel(const Screenshot &ite
   copy->setShortcut(Keybind::CopyAction);
   section->addAction(copy);
 
-  const auto filename = QString::fromStdString(path.string());
+  const auto filename = pathToQString(path);
   section = panel->createSection();
   section->addAction(new StaticAction(recording ? tr("Open Recording") : tr("Open Screenshot"),
                                       recording ? BuiltinIcon::Video : BuiltinIcon::Image,

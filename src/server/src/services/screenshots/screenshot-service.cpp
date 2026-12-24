@@ -2,11 +2,15 @@
 
 #ifdef Q_OS_MACOS
 #include "services/screenshots/macos/macos-screenshot-provider.hpp"
+#elif defined(Q_OS_WIN)
+#include "services/screenshots/windows/windows-screenshot-provider.hpp"
 #endif
 
 ScreenshotService::ScreenshotService(QObject *parent) : QObject(parent) {
 #ifdef Q_OS_MACOS
   m_provider = new MacosScreenshotProvider(this);
+#elif defined(Q_OS_WIN)
+  m_provider = new WindowsScreenshotProvider(this);
 #endif
   if (m_provider) {
     connect(m_provider, &AbstractScreenshotProvider::refreshed, this, [this](ScreenshotResult result) {

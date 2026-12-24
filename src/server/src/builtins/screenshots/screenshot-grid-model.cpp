@@ -3,6 +3,7 @@
 #include "builtins/screenshots/screenshot-grid-model.hpp"
 #include "builtins/screenshots/screenshot-actions.hpp"
 #include "services/clipboard/clipboard-mime.hpp"
+#include "utils/utils.hpp"
 
 QString ScreenshotGridSource::itemTitle(int i) const {
   return QLocale().toString(items.at(i).createdAt, QLocale::ShortFormat);
@@ -26,9 +27,7 @@ QString ScreenshotGridSource::itemSubtitle(int i) const {
   return QStringLiteral("%1 × %2").arg(size.width()).arg(size.height());
 }
 
-QString ScreenshotGridSource::itemTooltip(int i) const {
-  return QString::fromStdString(items.at(i).path.string());
-}
+QString ScreenshotGridSource::itemTooltip(int i) const { return pathToQString(items.at(i).path); }
 
 std::optional<ImageURL> ScreenshotGridSource::itemIcon(int i) const {
   const auto &item = items.at(i);

@@ -82,6 +82,16 @@ std::string getLastPathComponent(const std::filesystem::path &path);
 
 QString formatSize(size_t bytes);
 
+// fs::path narrow conversion goes through the ANSI code page on Windows, which
+// mangles non-ASCII filenames when read back as UTF-8: decode the native form instead
+inline QString pathToQString(const std::filesystem::path &path) {
+#ifdef Q_OS_WIN
+  return QString::fromStdWString(path.wstring());
+#else
+  return QString::fromStdString(path.string());
+#endif
+}
+
 QString slugify(const QString &input, const QString &separator = "-");
 
 std::string generatePrefixedId(std::string_view prefix, int length = 12);
