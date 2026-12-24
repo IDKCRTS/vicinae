@@ -180,6 +180,22 @@ include_directories(
 
 find_package(glaze)
 
+# Declared before any add_subdirectory() so every target inherits these:
+# directory-scoped add_compile_options() only reach targets created afterwards.
+if (MSVC)
+	# /Zc:preprocessor and /bigobj are required by glaze's compile-time reflection
+	# /utf-8: sources contain non-ASCII literals (glyph datasets) and MSVC defaults
+	# to the process code page, hard-failing C2001 on non-Western locales (CP932)
+	add_compile_options(/permissive- /Zc:preprocessor /Zc:__cplusplus /bigobj /utf-8 /W3 /wd4996)
+	# keep <windows.h> from leaking min/max and other macros into the codebase
+	add_compile_definitions(NOMINMAX WIN32_LEAN_AND_MEAN)
+else()
+	set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O3")
+	set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g3 -O0")
+
+	add_compile_options(-Wall -Wextra -Wpedantic -Wno-unused-parameter -Wno-missing-field-initializers)
+endif()
+
 add_subdirectory(${VENDOR_DIR}/sqlcipher)
 add_subdirectory(${VENDOR_DIR}/pugixml)
 add_subdirectory(${VENDOR_DIR}/zip)
@@ -355,18 +371,6 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 message(STATUS "Configured build type ${CMAKE_BUILD_TYPE}")
-
-if (MSVC)
-	# /Zc:preprocessor and /bigobj are required by glaze's compile-time reflection
-	add_compile_options(/permissive- /Zc:preprocessor /Zc:__cplusplus /bigobj /utf-8 /W3 /wd4996)
-	# keep <windows.h> from leaking min/max and other macros into the codebase
-	add_compile_definitions(NOMINMAX WIN32_LEAN_AND_MEAN)
-else()
-	set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O3")
-	set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g3 -O0")
-
-	add_compile_options(-Wall -Wextra -Wpedantic -Wno-unused-parameter -Wno-missing-field-initializers)
-endif()
 
 if (ENABLE_SANITIZERS AND CMAKE_BUILD_TYPE MATCHES "Debug")
 	message(STATUS "Sanitizers enabled (ASan + UBSan)")
